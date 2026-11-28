@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+:root {
+  /* ── 1. PRIMARY & EDITORIAL BRAND ACCENTS ── */
+  --sg-brand: #293BAE;        /* Electric Cobalt Blue - Primary Brand Accent */
+  --sg-brand-soft: #E9ECFF;   /* Light tinted blue */
+  --sg-brand-subtle: #F1F2FC;
+  --sg-brand-on: #FFFFFF;
+
+  /* ── 2. VIBRANT ART & CONTEMPORARY HIGHLIGHTS ── */
+  --sg-vermilion: #E96842;    /* Warm Craft Highlight, Pull-Quote, Attention */
+  --sg-vermilion-soft: #FCEAE4;
+
+  --sg-magenta: #FF2E93;      /* Gallery Electric Magenta (from reference images) */
+  --sg-magenta-soft: #FEE7F2;
+
+  --sg-violet: #B9A1D5;       /* Philosophy & Contemplation (Lavender/Violet) */
+  --sg-violet-soft: #EDE5F4;
+
+  --sg-lime: #C5D65B;         /* Pigment Lime / Acid Green - Fresh Techniques */
+  --sg-lime-soft: #EFF3D3;
+
+  --sg-yellow: #F3EFAE;       /* Canvas Yellow - Sticky Memo & Workshop Notes */
+  --sg-yellow-soft: #FAF8DC;
+
+  --sg-mineral: #526B68;      /* Mineral Slate / Historical Dates */
+  --sg-mineral-soft: #E3EBE7;
+
+  --sg-sap: #3D5A2A;          /* Sap Green / Sustainability */
+  --sg-sap-soft: #E5EBDB;
+
+  --sg-seal: #7A1D14;         /* Terracotta Wax Seal */
+  --sg-seal-soft: #F2D8D0;
+
+  /* ── 3. SURFACES & CANVASES ── */
+  --sg-sand-1: #FBF8F1;       /* Warm Natural Canvas */
+  --sg-sand-2: #F5F0E6;       /* Raised Paper Card */
+  --sg-sand-3: #EDE5D3;       /* Sunken Aged Parchment */
+  --sg-earth-1: #1A1612;      /* Default Dark */
+  --sg-espresso: #1B110B;     /* Deep Renaissance Espresso / Chocolate (ASIGN) */
+  --sg-blueprint: #0A58F6;    /* Electric Klein / Blueprint Blue */
+
+  /* ── 4. INK TEXT ── */
+  --sg-ink-1: #1A1612;        /* High Contrast Headings */
+  --sg-ink-2: #3D352D;        /* Reading Prose */
+  --sg-ink-3: #6B6055;        /* Secondary Metadata */
+  --sg-ink-4: #9A8E80;        /* Muted Eyebrows */
+
+  /* ── 5. FONTS ── */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'EB Garamond', Georgia, serif;
+  --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-hand: 'Caveat', cursive;
+  --font-malayalam: 'Noto Sans Malayalam', sans-serif;
+}
+
+body {
+  font-family: var(--font-ui);
+  background-color: #F4F5F7;
+  color: var(--sg-ink-1);
+  overflow-x: hidden;
+}
+
+/* Typography Utility Classes */
+.font-display { font-family: var(--font-display); }
+.font-body { font-family: var(--font-body); }
+.font-ui { font-family: var(--font-ui); }
+.font-hand { font-family: var(--font-hand); }
+.font-malayalam { font-family: var(--font-malayalam); }
+.tnum { font-feature-settings: "tnum" 1; }
+
+/* Blueprint Grid Background (As seen in Reference Images 5, 6, 7) */
+.bg-blueprint-grid {
+  background-color: #0A58F6;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.22) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.22) 1.5px, transparent 1.5px);
+  background-size: 44px 44px;
+}
+
+/* Studio Warm Grid Background */
+.bg-studio-grid {
+  background-image: 
+    linear-gradient(rgba(26, 22, 18, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26, 22, 18, 0.07) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Realistic Sticky Note Shadow & Pin Effects */
+.sticky-shadow {
+  box-shadow: 
+    0 1px 3px rgba(0, 0, 0, 0.12),
+    0 16px 24px -6px rgba(0, 0, 0, 0.2),
+    0 30px 40px -12px rgba(0, 0, 0, 0.15);
+}
+
+.sticky-tilt {
+  transform: rotate(-1.5deg);
+}
+
+.sticky-tilt-right {
+  transform: rotate(2deg);
+}
+
+/* Tactile Archival Paper Texture */
+.paper-texture {
+  background-image: radial-gradient(rgba(26, 22, 18, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.paper-grain {
+  position: relative;
+}
+
+.paper-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  z-index: 10;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F4F5F7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(26, 22, 18, 0.2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(26, 22, 18, 0.35);
+}
