@@ -10,7 +10,7 @@ export interface EditorialPromptInput {
 
 export const PRESET_TOPICS: {
   title: string;
-  pillar: "The Artist" | "The Practice" | "The Question" | "Behind Sapgrain";
+  pillar: "The Artist" | "The Practice" | "The Question" | "Behind Sapgrain" | "Studio Object" | "Field Archive";
   topic: string;
   rawNotes: string;
 }[] = [

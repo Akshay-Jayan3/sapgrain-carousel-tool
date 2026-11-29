@@ -626,12 +626,14 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
               )}
 
               <div className="flex flex-col justify-center space-y-6">
-                <span
-                  className="text-xs uppercase tracking-[0.25em] font-bold font-mono"
-                  style={{ color: activeHighlightColor }}
-                >
-                  {slide.eyebrow || "EDITORIAL FEATURE"}
-                </span>
+                {slide.eyebrow && (
+                  <span
+                    className="text-xs uppercase tracking-[0.25em] font-bold font-mono"
+                    style={{ color: activeHighlightColor }}
+                  >
+                    {slide.eyebrow}
+                  </span>
+                )}
                 <h1 className={`text-5xl leading-[1.14] ${headlineFontClass}`}>
                   <HighlightText
                     text={slide.headline}
@@ -679,12 +681,14 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
               )}
 
               <div className="space-y-3">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full" style={{ backgroundColor: activeHighlightColor }} />
-                  <span className="text-xs uppercase tracking-[0.25em] font-bold font-mono" style={{ color: activeHighlightColor }}>
-                    {slide.eyebrow || "MATERIAL CULTURE"}
-                  </span>
-                </div>
+                {slide.eyebrow && (
+                  <div className="flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full" style={{ backgroundColor: activeHighlightColor }} />
+                    <span className="text-xs uppercase tracking-[0.25em] font-bold font-mono" style={{ color: activeHighlightColor }}>
+                      {slide.eyebrow}
+                    </span>
+                  </div>
+                )}
                 <h2 className={`text-4xl lg:text-5xl leading-tight ${headlineFontClass}`}>
                   <HighlightText
                     text={slide.headline}
@@ -713,9 +717,11 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
                   color: "#FAF7F2"
                 }}
               >
-                <span className="text-xs font-mono uppercase tracking-[0.25em] text-[#E96842] font-bold block">
-                  {slide.eyebrow || "GALLERY EXHIBITION"}
-                </span>
+                {slide.eyebrow && (
+                  <span className="text-xs font-mono uppercase tracking-[0.25em] text-[#E96842] font-bold block">
+                    {slide.eyebrow}
+                  </span>
+                )}
                 <h2 className={`text-4xl leading-snug ${headlineFontClass}`}>
                   <HighlightText
                     text={slide.headline}
@@ -742,9 +748,11 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
           {(slide.layout === "content_artwork_showcase" || slide.layout === "content_product_feature") && (
             <div className="flex flex-col justify-between h-full py-4 space-y-6">
               <div className="space-y-2">
-                <span className="text-xs uppercase tracking-[0.25em] font-bold font-mono" style={{ color: activeHighlightColor }}>
-                  {slide.eyebrow || "STUDIO OBJECT"}
-                </span>
+                {slide.eyebrow && (
+                  <span className="text-xs uppercase tracking-[0.25em] font-bold font-mono" style={{ color: activeHighlightColor }}>
+                    {slide.eyebrow}
+                  </span>
+                )}
                 <h2 className={`text-4xl leading-tight ${headlineFontClass}`}>
                   <HighlightText
                     text={slide.headline}
@@ -780,9 +788,11 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
           {/* 12. FACT / BOLD STAT */}
           {slide.layout === "fact" && (
             <div className="flex flex-col justify-center items-center h-full text-center px-8 space-y-10">
-              <span className="text-xs uppercase tracking-[0.3em] font-bold font-mono" style={{ color: activeHighlightColor }}>
-                HISTORICAL MEASURE & SCALE
-              </span>
+              {slide.eyebrow && (
+                <span className="text-xs uppercase tracking-[0.3em] font-bold font-mono" style={{ color: activeHighlightColor }}>
+                  {slide.eyebrow}
+                </span>
+              )}
 
               <div
                 className="py-8 px-14 rounded-2xl border shadow-lg inline-block"
@@ -822,9 +832,11 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
           {slide.layout === "text" && (
             <div className="flex flex-col justify-between h-full py-4 space-y-6">
               <div className="space-y-4">
-                <span className="text-xs uppercase tracking-[0.25em] font-bold font-mono" style={{ color: activeHighlightColor }}>
-                  {slide.eyebrow || "THE NARRATIVE"}
-                </span>
+                {slide.eyebrow && (
+                  <span className="text-xs uppercase tracking-[0.25em] font-bold font-mono" style={{ color: activeHighlightColor }}>
+                    {slide.eyebrow}
+                  </span>
+                )}
                 <h2 className={`text-4xl lg:text-5xl leading-[1.18] ${headlineFontClass}`}>
                   <HighlightText
                     text={slide.headline}
@@ -856,10 +868,14 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
           {/* 14. QUOTE / SPOKEN WORDS */}
           {slide.layout === "quote" && (
             <div className="flex flex-col justify-center items-center h-full max-w-3xl mx-auto text-center space-y-8 py-8">
-              <WaxSeal size={54} color={activeHighlightColor} />
-              <span className="text-xs uppercase tracking-[0.3em] font-bold font-mono" style={{ color: activeHighlightColor }}>
-                {slide.eyebrow || "SPOKEN WORDS"}
-              </span>
+              {slide.accentData?.showSeal !== false && (
+                <WaxSeal size={54} color={activeHighlightColor} />
+              )}
+              {slide.eyebrow && (
+                <span className="text-xs uppercase tracking-[0.3em] font-bold font-mono" style={{ color: activeHighlightColor }}>
+                  {slide.eyebrow}
+                </span>
+              )}
               <blockquote className="text-5xl lg:text-6xl leading-[1.2] italic font-serif">
                 “<HighlightText
                   text={slide.headline}
@@ -896,9 +912,11 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
                   {slide.accentData?.statNumber || "01"}
                 </span>
                 <div className="space-y-2 pt-2">
-                  <span className="text-xs uppercase tracking-[0.25em] font-bold font-mono" style={{ color: metaColor }}>
-                    {slide.eyebrow || "CORE PRINCIPLE"}
-                  </span>
+                  {slide.eyebrow && (
+                    <span className="text-xs uppercase tracking-[0.25em] font-bold font-mono" style={{ color: metaColor }}>
+                      {slide.eyebrow}
+                    </span>
+                  )}
                   <h2 className={`text-4xl lg:text-5xl leading-tight ${headlineFontClass}`}>
                     <HighlightText
                       text={slide.headline}
@@ -931,9 +949,11 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
           {/* 16. LARGE TEXT / MINIMAL TYPOGRAPHY */}
           {(slide.layout === "content_large_text" || slide.layout === "cover_minimal_typography") && (
             <div className="flex flex-col justify-center h-full max-w-3xl space-y-8 py-6">
-              <span className="text-xs uppercase tracking-[0.3em] font-bold font-mono" style={{ color: activeHighlightColor }}>
-                {slide.eyebrow || "CONTEMPLATION"}
-              </span>
+              {slide.eyebrow && (
+                <span className="text-xs uppercase tracking-[0.3em] font-bold font-mono" style={{ color: activeHighlightColor }}>
+                  {slide.eyebrow}
+                </span>
+              )}
               <h2 className={`text-6xl lg:text-7xl leading-[1.12] tracking-tight ${headlineFontClass}`}>
                 <HighlightText
                   text={slide.headline}
@@ -955,9 +975,11 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
           {slide.layout === "content_process_steps" && (
             <div className="flex flex-col justify-between h-full py-4 space-y-6">
               <div className="space-y-2">
-                <span className="text-xs uppercase tracking-[0.25em] font-bold font-mono" style={{ color: activeHighlightColor }}>
-                  {slide.eyebrow || "CRAFT METHODOLOGY"}
-                </span>
+                {slide.eyebrow && (
+                  <span className="text-xs uppercase tracking-[0.25em] font-bold font-mono" style={{ color: activeHighlightColor }}>
+                    {slide.eyebrow}
+                  </span>
+                )}
                 <h2 className={`text-4xl leading-tight ${headlineFontClass}`}>
                   <HighlightText
                     text={slide.headline}
@@ -996,12 +1018,14 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
           {/* 18. TURNING POINT DARK */}
           {slide.layout === "dark" && (
             <div className="flex flex-col justify-center items-start h-full max-w-3xl space-y-10 text-[#FBF8F1]">
-              <div className="flex items-center gap-3">
-                <span className="w-3 h-3 rounded-full" style={{ backgroundColor: activeHighlightColor }} />
-                <span className="text-xs uppercase tracking-[0.3em] font-bold font-mono" style={{ color: activeHighlightColor }}>
-                  TURNING POINT · THE PHILOSOPHY
-                </span>
-              </div>
+              {slide.eyebrow && (
+                <div className="flex items-center gap-3">
+                  <span className="w-3 h-3 rounded-full" style={{ backgroundColor: activeHighlightColor }} />
+                  <span className="text-xs uppercase tracking-[0.3em] font-bold font-mono" style={{ color: activeHighlightColor }}>
+                    {slide.eyebrow}
+                  </span>
+                </div>
+              )}
 
               <h2 className={`text-6xl leading-[1.12] ${headlineFontClass}`}>
                 <HighlightText
@@ -1030,12 +1054,16 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
             slide.layout === "close_workshop_cta" ||
             slide.layout === "close_brand_imprint") && (
             <div className="flex flex-col justify-center items-center h-full text-center max-w-2xl mx-auto space-y-10">
-              <WaxSeal size={68} color={activeHighlightColor} />
+              {slide.accentData?.showSeal !== false && (
+                <WaxSeal size={68} color={activeHighlightColor} />
+              )}
 
               <div className="space-y-4">
-                <span className="text-xs uppercase tracking-[0.3em] font-bold font-mono" style={{ color: activeHighlightColor }}>
-                  SAPGRAIN · DISCOVER
-                </span>
+                {slide.eyebrow && (
+                  <span className="text-xs uppercase tracking-[0.3em] font-bold font-mono" style={{ color: activeHighlightColor }}>
+                    {slide.eyebrow}
+                  </span>
+                )}
                 <h2 className={`text-5xl leading-tight ${headlineFontClass}`}>
                   <HighlightText
                     text={slide.headline}
@@ -1074,9 +1102,11 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
           {!["bold_typography_hook", "electric_quote", "sticky_memo", "gallery_floating_card", "hook", "cover_full_image", "cover_editorial_headline", "cover_split", "cover_minimal_typography", "cover_numbered", "fact", "text", "quote", "content_image_text", "content_split", "content_full_width_image", "content_large_text", "content_numbered", "content_process_steps", "content_artwork_showcase", "content_product_feature", "dark", "close", "close_artist_cta", "close_explore_cta", "close_product_cta", "close_workshop_cta", "close_brand_imprint"].includes(slide.layout) && (
             <div className="flex flex-col justify-between h-full py-4 space-y-6">
               <div className="space-y-4">
-                <span className="text-xs uppercase tracking-[0.25em] font-bold font-mono" style={{ color: activeHighlightColor }}>
-                  {slide.eyebrow || "EDITORIAL PRESENTATION"}
-                </span>
+                {slide.eyebrow && (
+                  <span className="text-xs uppercase tracking-[0.25em] font-bold font-mono" style={{ color: activeHighlightColor }}>
+                    {slide.eyebrow}
+                  </span>
+                )}
                 <h2 className={`text-5xl leading-tight ${headlineFontClass}`}>
                   <HighlightText
                     text={slide.headline}

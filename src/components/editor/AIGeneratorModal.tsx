@@ -20,7 +20,7 @@ export const AIGeneratorModal: React.FC<AIGeneratorModalProps> = ({
   onApplyProject
 }) => {
   const [topic, setTopic] = useState<string>("Rajeev Pulavar — The Living Shadow of Koonathara");
-  const [pillar, setPillar] = useState<"The Artist" | "The Practice" | "The Question" | "Behind Sapgrain">("The Artist");
+  const [pillar, setPillar] = useState<"The Artist" | "The Practice" | "The Question" | "Behind Sapgrain" | "Studio Object" | "Field Archive">("The Artist");
   const [slideCount, setSlideCount] = useState<5 | 6 | 7>(6);
   const [rawNotes, setRawNotes] = useState<string>(PRESET_TOPICS[0].rawNotes);
   const [activeTab, setActiveTab] = useState<"builder" | "json" | "caption">("builder");
@@ -201,6 +201,8 @@ export const AIGeneratorModal: React.FC<AIGeneratorModalProps> = ({
                     <option value="The Practice">The Practice</option>
                     <option value="The Question">The Question</option>
                     <option value="Behind Sapgrain">Behind Sapgrain</option>
+                    <option value="Studio Object">Studio Object</option>
+                    <option value="Field Archive">Field Archive</option>
                   </select>
                 </div>
               </div>

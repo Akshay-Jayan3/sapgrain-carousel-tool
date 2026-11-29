@@ -155,22 +155,29 @@ export const SlideEditorPanel: React.FC<SlideEditorPanelProps> = ({
           </label>
           <div className="grid grid-cols-3 gap-2">
             {[
-              { id: "sans", label: "Modern Sans" },
               { id: "serif", label: "Editorial Serif" },
+              { id: "sans", label: "Modern Sans" },
               { id: "marker", label: "Marker Hand" }
-            ].map((font) => (
-              <button
-                key={font.id}
-                onClick={() => onUpdateSlide({ fontFamilyStyle: font.id as any })}
-                className={`py-1.5 rounded border text-xs font-mono uppercase tracking-wider transition-all ${
-                  (slide.fontFamilyStyle || "sans") === font.id
-                    ? "bg-stone-900 text-white border-stone-900 font-bold"
-                    : "bg-white text-stone-600 border-stone-200 hover:border-stone-400"
-                }`}
-              >
-                {font.label}
-              </button>
-            ))}
+            ].map((font) => {
+              const activeFont = slide.fontFamilyStyle || (
+                slide.layout === "sticky_memo" ? "marker" :
+                slide.layout === "bold_typography_hook" || slide.layout === "electric_quote" ? "sans" :
+                "serif"
+              );
+              return (
+                <button
+                  key={font.id}
+                  onClick={() => onUpdateSlide({ fontFamilyStyle: font.id as any })}
+                  className={`py-1.5 rounded border text-xs font-mono uppercase tracking-wider transition-all ${
+                    activeFont === font.id
+                      ? "bg-stone-900 text-white border-stone-900 font-bold"
+                      : "bg-white text-stone-600 border-stone-200 hover:border-stone-400"
+                  }`}
+                >
+                  {font.label}
+                </button>
+              );
+            })}
           </div>
         </div>
 
