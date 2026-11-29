@@ -36,7 +36,7 @@ export const STARTER_PROJECTS: CarouselProject[] = [
         accentData: {
           pillCta: { text: "What's the idea? →" }
         },
-        images: [{ id: "space-img-1", url: "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=1200&q=80", caption: "Catalogue: Cafe Addict Art Gallery" }]
+         images: [{ id: "img-1", url: CURATED_ASSETS[1].url, caption: "Rajeev Pulavar in Koonathara" }]
       },
       {
         id: "space-2",
@@ -274,7 +274,7 @@ export const STARTER_PROJECTS: CarouselProject[] = [
           regionalText: "തോൽപ്പാവക്കൂത്ത്",
           pillCta: { text: "Meet the master →" }
         },
-        images: [{ id: "img-1", url: CURATED_ASSETS[0].url, caption: "Rajeev Pulavar in Koonathara" }]
+        images: [{ id: "img-1", url: CURATED_ASSETS[4].url, caption: "Rajeev Pulavar in Koonathara" }]
       },
       {
         id: "slide-ai-2",

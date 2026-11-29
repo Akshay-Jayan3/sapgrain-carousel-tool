@@ -9,14 +9,6 @@ export interface CuratedAsset {
 
 export const CURATED_ASSETS: CuratedAsset[] = [
   {
-    id: "puppet-shadow-1",
-    title: "Tholpavakoothu Deerskin Shadow Puppet",
-    category: "craft",
-    url: "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=1200&q=80",
-    attribution: "Sapgrain Field Archive · Palakkad",
-    tags: ["leather", "puppetry", "kerala", "ritual"]
-  },
-  {
     id: "hands-crafting-2",
     title: "Hands Shaping Terracotta Clay",
     category: "artisan",
