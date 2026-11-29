@@ -111,6 +111,7 @@ export interface AccentData {
   secondaryImage?: string;
   pillCta?: PillCtaData;
   stickyItems?: StickyMemoItem[];
+  showSeal?: boolean;
 }
 
 export interface SlideData {
@@ -126,6 +127,7 @@ export interface SlideData {
   theme: SlideTheme;
   accentData: AccentData;
   images: SlideImage[];
+  showSeal?: boolean;
 }
 
 export interface CaptionData {

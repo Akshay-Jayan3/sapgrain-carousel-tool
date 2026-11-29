@@ -868,7 +868,7 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
           {/* 14. QUOTE / SPOKEN WORDS */}
           {slide.layout === "quote" && (
             <div className="flex flex-col justify-center items-center h-full max-w-3xl mx-auto text-center space-y-8 py-8">
-              {slide.accentData?.showSeal !== false && (
+              {(slide.accentData as any)?.showSeal !== false && slide.showSeal !== false && (
                 <WaxSeal size={54} color={activeHighlightColor} />
               )}
               {slide.eyebrow && (
@@ -1054,7 +1054,7 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
             slide.layout === "close_workshop_cta" ||
             slide.layout === "close_brand_imprint") && (
             <div className="flex flex-col justify-center items-center h-full text-center max-w-2xl mx-auto space-y-10">
-              {slide.accentData?.showSeal !== false && (
+              {(slide.accentData as any)?.showSeal !== false && slide.showSeal !== false && (
                 <WaxSeal size={68} color={activeHighlightColor} />
               )}
 
