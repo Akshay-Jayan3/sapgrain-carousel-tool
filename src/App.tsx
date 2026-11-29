@@ -412,8 +412,6 @@ export function App() {
         onToggleSafeAreas={() => setShowSafeAreas(!showSafeAreas)}
         showGrain={showGrain}
         onToggleGrain={() => setShowGrain(!showGrain)}
-        scale={scale}
-        onChangeScale={setScale}
         onExportSingleSlide={handleExportSingle}
         onExportZIP={handleExportZIP}
         onExportPDF={handleExportPDF}
@@ -438,27 +436,29 @@ export function App() {
         />
 
         {/* CENTER PANE: Canvas Viewport with Clean Background & Complete Visibility */}
-        <main
-          ref={viewportRef}
-          className="flex-1 overflow-auto flex p-6 sm:p-8 lg:p-12 bg-[#F3F4F6] relative select-none scrollbar-thin"
-        >
-          {/* Centering Wrapper: Uses margin:auto to guarantee uncropped centering & clean pan */}
-          <div className="m-auto flex items-center justify-center py-4">
-            <div className="shadow-2xl shadow-stone-900/20 rounded-md border border-stone-300/80 bg-white transition-all ring-1 ring-black/5">
-              <SlideCanvas
-                slide={currentSlide}
-                totalSlides={project.slides.length}
-                showSafeAreas={showSafeAreas}
-                showGrain={showGrain}
-                scale={scale}
-                interactive={true}
-                onUpdateSlide={handleUpdateSlide}
-                canvasRef={activeCanvasRef}
-              />
+        <div className="flex-1 flex flex-col h-full overflow-hidden bg-[#F3F4F6] relative">
+          <main
+            ref={viewportRef}
+            className="flex-1 overflow-auto flex p-6 sm:p-8 lg:p-10 select-none scrollbar-thin"
+          >
+            {/* Centering Wrapper: Uses margin:auto to guarantee uncropped centering & clean pan */}
+            <div className="m-auto flex items-center justify-center py-4">
+              <div className="shadow-2xl shadow-stone-900/20 rounded-md border border-stone-300/80 bg-white transition-all ring-1 ring-black/5">
+                <SlideCanvas
+                  slide={currentSlide}
+                  totalSlides={project.slides.length}
+                  showSafeAreas={showSafeAreas}
+                  showGrain={showGrain}
+                  scale={scale}
+                  interactive={true}
+                  onUpdateSlide={handleUpdateSlide}
+                  canvasRef={activeCanvasRef}
+                />
+              </div>
             </div>
-          </div>
+          </main>
 
-          {/* Floating Interactive Canvas Zoom & Navigation Dock */}
+          {/* Sticky Bottom Dock Bar: Pinned directly below canvas, never overlaps content */}
           <CanvasZoomDock
             scale={scale}
             onZoomIn={handleZoomIn}
@@ -471,7 +471,7 @@ export function App() {
             onPrevSlide={() => setActiveSlideIndex((prev) => Math.max(0, prev - 1))}
             onNextSlide={() => setActiveSlideIndex((prev) => Math.min(project.slides.length - 1, prev + 1))}
           />
-        </main>
+        </div>
 
         {/* RIGHT PANE: Slide Editor Controls Panel */}
         <SlideEditorPanel

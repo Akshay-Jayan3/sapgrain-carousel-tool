@@ -43,101 +43,106 @@ export const CanvasZoomDock: React.FC<CanvasZoomDockProps> = ({
 
   return (
     <>
-      {/* Floating Dock Bar */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-40 bg-white/95 backdrop-blur-md border border-stone-300 shadow-xl rounded-full px-3 py-1.5 flex items-center gap-1.5 sm:gap-2 select-none text-stone-700">
-        {/* Slide Navigation */}
-        <div className="flex items-center gap-1 pr-1.5 sm:pr-2 border-r border-stone-200">
+      {/* Sticky Bottom Dock Bar */}
+      <footer className="h-11 border-t border-stone-200 bg-white px-3 sm:px-6 flex items-center justify-between select-none z-20 flex-shrink-0 shadow-xs">
+        {/* Left: Slide Navigation */}
+        <div className="flex items-center gap-1 sm:gap-1.5">
           <button
             onClick={onPrevSlide}
             disabled={currentSlideIndex <= 0}
             title="Previous Slide (Left Arrow)"
-            className="p-1.5 rounded-full hover:bg-stone-100 disabled:opacity-30 disabled:hover:bg-transparent transition-colors"
+            className="p-1 rounded hover:bg-stone-100 disabled:opacity-30 disabled:hover:bg-transparent transition-colors text-stone-700"
           >
-            <ChevronLeft size={15} />
+            <ChevronLeft size={16} />
           </button>
-          <span className="text-xs font-mono font-semibold px-1 text-stone-800 min-w-[54px] text-center">
+          <span className="text-xs font-mono font-semibold px-1 text-stone-800 min-w-[50px] text-center">
             {currentSlideIndex + 1} / {totalSlides}
           </span>
           <button
             onClick={onNextSlide}
             disabled={currentSlideIndex >= totalSlides - 1}
             title="Next Slide (Right Arrow)"
-            className="p-1.5 rounded-full hover:bg-stone-100 disabled:opacity-30 disabled:hover:bg-transparent transition-colors"
+            className="p-1 rounded hover:bg-stone-100 disabled:opacity-30 disabled:hover:bg-transparent transition-colors text-stone-700"
           >
-            <ChevronRight size={15} />
+            <ChevronRight size={16} />
           </button>
         </div>
 
-        {/* Zoom Out */}
-        <button
-          onClick={onZoomOut}
-          title="Zoom Out (Ctrl -)"
-          className="p-1.5 rounded-full hover:bg-stone-100 transition-colors"
-        >
-          <ZoomOut size={15} />
-        </button>
+        {/* Center: Zoom Controls */}
+        <div className="flex items-center gap-1 sm:gap-2">
+          {/* Zoom Out */}
+          <button
+            onClick={onZoomOut}
+            title="Zoom Out (Ctrl -)"
+            className="p-1.5 rounded hover:bg-stone-100 transition-colors text-stone-700"
+          >
+            <ZoomOut size={15} />
+          </button>
 
-        {/* Zoom Percentage Dropdown */}
-        <select
-          value={percentage}
-          onChange={(e) => onChangeScale(Number(e.target.value) / 100)}
-          className="bg-transparent text-xs font-mono font-bold text-stone-900 px-1 py-0.5 rounded hover:bg-stone-100 cursor-pointer focus:outline-none"
-          title="Change Zoom Scale"
-        >
-          <option value={35}>35%</option>
-          <option value={40}>40%</option>
-          <option value={45}>45%</option>
-          <option value={50}>50%</option>
-          <option value={55}>55%</option>
-          <option value={65}>65%</option>
-          <option value={75}>75%</option>
-          <option value={100}>100%</option>
-          {![35, 40, 45, 50, 55, 65, 75, 100].includes(percentage) && (
-            <option value={percentage}>{percentage}%</option>
-          )}
-        </select>
+          {/* Zoom Percentage Dropdown */}
+          <select
+            value={percentage}
+            onChange={(e) => onChangeScale(Number(e.target.value) / 100)}
+            className="bg-stone-100 text-xs font-mono font-bold text-stone-800 px-2 py-1 rounded hover:bg-stone-200 cursor-pointer focus:outline-none border border-stone-200"
+            title="Change Zoom Scale"
+          >
+            <option value={30}>30%</option>
+            <option value={35}>35%</option>
+            <option value={40}>40%</option>
+            <option value={45}>45%</option>
+            <option value={50}>50%</option>
+            <option value={55}>55%</option>
+            <option value={65}>65%</option>
+            <option value={75}>75%</option>
+            <option value={100}>100%</option>
+            {![30, 35, 40, 45, 50, 55, 65, 75, 100].includes(percentage) && (
+              <option value={percentage}>{percentage}%</option>
+            )}
+          </select>
 
-        {/* Zoom In */}
-        <button
-          onClick={onZoomIn}
-          title="Zoom In (Ctrl +)"
-          className="p-1.5 rounded-full hover:bg-stone-100 transition-colors"
-        >
-          <ZoomIn size={15} />
-        </button>
+          {/* Zoom In */}
+          <button
+            onClick={onZoomIn}
+            title="Zoom In (Ctrl +)"
+            className="p-1.5 rounded hover:bg-stone-100 transition-colors text-stone-700"
+          >
+            <ZoomIn size={15} />
+          </button>
 
-        <div className="h-4 w-[1px] bg-stone-200 mx-0.5" />
+          <div className="h-4 w-[1px] bg-stone-200 mx-1" />
 
-        {/* Fit to Screen */}
-        <button
-          onClick={onFitToScreen}
-          title="Fit Slide to Screen (Ctrl 0 or F)"
-          className="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-stone-100 hover:bg-stone-200 text-stone-800 transition-colors flex items-center gap-1"
-        >
-          <Maximize2 size={12} className="text-[#A8541C]" />
-          <span className="hidden sm:inline">Fit</span>
-        </button>
+          {/* Fit to Screen */}
+          <button
+            onClick={onFitToScreen}
+            title="Fit Slide to Screen (Ctrl 0 or F)"
+            className="px-2.5 py-1 rounded text-[11px] font-mono font-bold uppercase tracking-wider bg-stone-100 hover:bg-stone-200 text-stone-800 transition-colors flex items-center gap-1 border border-stone-200"
+          >
+            <Maximize2 size={12} className="text-[#A8541C]" />
+            <span className="hidden sm:inline">Fit</span>
+          </button>
 
-        {/* 100% 1:1 Pixel Size */}
-        <button
-          onClick={onSet100}
-          title="Actual Size 1080x1350 (Ctrl 1)"
-          className="px-2 py-1 rounded-full text-[11px] font-mono font-bold hover:bg-stone-100 transition-colors text-stone-700"
-        >
-          100%
-        </button>
+          {/* 100% 1:1 Pixel Size */}
+          <button
+            onClick={onSet100}
+            title="Actual Size 1080x1350 (Ctrl 1)"
+            className="px-2 py-1 rounded text-[11px] font-mono font-bold hover:bg-stone-100 transition-colors text-stone-700 border border-transparent hover:border-stone-200"
+          >
+            100%
+          </button>
+        </div>
 
-        <div className="h-4 w-[1px] bg-stone-200 mx-0.5" />
-
-        {/* Shortcuts Help Toggle */}
-        <button
-          onClick={() => setShowShortcuts(!showShortcuts)}
-          title="Keyboard & Mouse Controls Guide"
-          className="p-1.5 rounded-full hover:bg-stone-100 text-stone-500 hover:text-stone-900 transition-colors"
-        >
-          <HelpCircle size={15} />
-        </button>
-      </div>
+        {/* Right: Shortcuts Help Toggle */}
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => setShowShortcuts(!showShortcuts)}
+            title="Keyboard & Mouse Controls Guide"
+            className="p-1.5 rounded hover:bg-stone-100 text-stone-500 hover:text-stone-900 transition-colors flex items-center gap-1.5 text-xs"
+          >
+            <HelpCircle size={15} />
+            <span className="hidden md:inline text-[11px] text-stone-500 font-medium">Shortcuts</span>
+          </button>
+        </div>
+      </footer>
 
       {/* Keyboard & Mouse Shortcuts Guide Modal */}
       {showShortcuts && (
