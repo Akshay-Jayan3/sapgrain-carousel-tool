@@ -37,6 +37,24 @@ export const PRESET_TOPICS: {
     pillar: "Behind Sapgrain",
     topic: "The Healing Hands of Nilambur Clay Artisans",
     rawNotes: `In Aruvacode, a community of traditional Kumbham potters was marginalized as plastic replaced earthen pots. Through collaborative architectural ceramics, wall murals, and contemporary homeware, the artisans revived their craft. The riverbed clay of the Chaliyar is wedged by foot, shaped by hand, and pit-fired with coconut husks, giving each piece subtle flame-smoke gradients.`
+  },
+  {
+    title: "Space is Only Thought — Contemporary Gallery Show",
+    pillar: "The Artist",
+    topic: "Contemporary Art In Unexpected Spaces",
+    rawNotes: `A room feels big or small, warm or cold, not because of its size, but because of what you're thinking while you stand in it. Cafe Addict Art Gallery's second exhibition brings together 7 artists from across India, curated by Bblewrap. Experience living art outside the traditional white cube gallery space.`
+  },
+  {
+    title: "The Bell-Metal Vessel — Studio Object No. 03",
+    pillar: "Studio Object",
+    topic: "The Mirror That Holds No Glass",
+    rawNotes: `A front-surface reflective bronze vessel designed in dialogue with master founders in Aranmula, Kerala. Crafted from 78% copper and 22% tin, manually polished with velvet cloth and alluvial mud over 52 days. An edition of 24 numbered objects connecting ritual metallurgy to modern contemplation.`
+  },
+  {
+    title: "Earth Pigment Studio Residency 2027",
+    pillar: "Behind Sapgrain",
+    topic: "Three Weeks of Earth, Ash, and Living Pigment",
+    rawNotes: `An open call for visual artists, ceramicists, and material researchers worldwide. A 3-week immersive laboratory exploring riverbed ochres, alluvial clays, botanical mordants, and experimental contemporary surfaces at Sapgrain's Nilambur studio facility.`
   }
 ];
 

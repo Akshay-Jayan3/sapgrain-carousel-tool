@@ -339,5 +339,157 @@ export const STARTER_PROJECTS: CarouselProject[] = [
         images: []
       }
     ]
+  },
+
+  // ── 5. PRODUCT FEATURE: The Bell-Metal Vessel (Category D) ──
+  {
+    id: "preset-product-feature",
+    title: "The Bell-Metal Mirror Vessel — Studio Edition No. 03",
+    category: "product_feature",
+    pillar: "Studio Object",
+    description: "Artist-designed collaborative object crafted with Aranmula bell-metal masters.",
+    status: "ready_for_review",
+    aspectRatio: "4:5 (1080x1350)",
+    width: 1080,
+    height: 1350,
+    tags: ["Product Design", "Bell Metal", "Aranmula", "Collaboration"],
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    caption: {
+      headline: "The Bell-Metal Mirror Vessel: Sapgrain Studio Edition 03",
+      body: "A front-surface reflective bronze vessel designed in dialogue with master founders in Kerala.\n\nLimited edition of 24 pieces.",
+      hashtags: ["#SapgrainStudio", "#ObjectDesign", "#BellMetal", "#ContemporaryCraft"]
+    },
+    slides: [
+      {
+        id: "prod-1",
+        slideIndex: 1,
+        layout: "cover_full_image",
+        eyebrow: "STUDIO OBJECT · ED. 03",
+        headline: "The Mirror That Holds No Glass",
+        body: "Hand-cast front-surface bronze reflection created with master metallurgists in Aranmula.",
+        highlight: "Holds No Glass",
+        highlightColor: "#E96842",
+        fontFamilyStyle: "serif",
+        theme: "espresso",
+        accentData: {
+          pillCta: { text: "Discover the object →" }
+        },
+        images: [{ id: "prod-img-1", url: CURATED_ASSETS[1].url, caption: "Front-Surface Bell Metal Mirror" }]
+      },
+      {
+        id: "prod-2",
+        slideIndex: 2,
+        layout: "content_product_feature",
+        eyebrow: "MATERIAL & FORM",
+        headline: "78% Copper, 22% Tin, 52 Days of Velvet Mud Polish",
+        body: "Unlike silvered glass, the reflection happens directly on the bronze crystal lattice, eliminating optical refraction.",
+        highlight: "52 Days of Velvet Mud",
+        highlightColor: "#E96842",
+        fontFamilyStyle: "serif",
+        theme: "sand-2",
+        accentData: {
+          artworkMeta: {
+            title: "Aranmula Specimen Object",
+            year: "Limited Edition of 24",
+            medium:"asdasd"
+          }
+        },
+        images: [{ id: "prod-img-2", url: CURATED_ASSETS[1].url, caption: "Optical polish detail" }]
+      },
+      {
+        id: "prod-3",
+        slideIndex: 3,
+        layout: "close_product_cta",
+        eyebrow: "EDITION ENQUIRY",
+        headline: "Edition of 24 · Hand Numbered with Archival Seal",
+        body: "Available exclusively through the Sapgrain Studio archive for collectors and cultural institutions.",
+        highlight: "Edition of 24",
+        highlightColor: "#E96842",
+        fontFamilyStyle: "serif",
+        theme: "espresso",
+        accentData: {
+          ctaText: "Inquire at studio@sapgrain.com",
+          pillCta: { text: "Request Spec Sheet ↗" }
+        },
+        images: []
+      }
+    ]
+  },
+
+  // ── 6. PROMOTIONS & ENQUIRIES: Earth Pigment Residency 2027 (Category F) ──
+  {
+    id: "preset-promotional-residency",
+    title: "Open Call: Contemporary Earth Pigment Residency 2027",
+    category: "promotional",
+    pillar: "Behind Sapgrain",
+    description: "Open invitation for artists, designers, and researchers to join a 3-week studio residency.",
+    status: "published",
+    aspectRatio: "4:5 (1080x1350)",
+    width: 1080,
+    height: 1350,
+    tags: ["Open Call", "Residency", "Pigments", "Research"],
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    caption: {
+      headline: "Open Call: Contemporary Earth Pigment Residency 2027",
+      body: "A 3-week laboratory exploring indigenous mineral soils, botanical mordants, and contemporary mark-making.\n\nApplications open till February 28.",
+      hashtags: ["#SapgrainResidency", "#OpenCall", "#EarthPigments", "#StudioLaboratory"]
+    },
+    slides: [
+      {
+        id: "promo-1",
+        slideIndex: 1,
+        layout: "hook",
+        eyebrow: "OPEN CALL · 2027",
+        headline: "Three Weeks of Earth, Ash, and Living Pigment",
+        body: "Sapgrain invites 6 artists and researchers to explore raw regional minerals in our Nilambur studio laboratory.",
+        highlight: "Three Weeks of Earth",
+        highlightColor: "#293BAE",
+        fontFamilyStyle: "sans",
+        theme: "light",
+        accentData: {
+          pillCta: { text: "Residency details →" }
+        },
+        images: [{ id: "promo-img-1", url: CURATED_ASSETS[3].url, caption: "Clay and riverbed minerals" }]
+      },
+      {
+        id: "promo-2",
+        slideIndex: 2,
+        layout: "content_process_steps",
+        eyebrow: "THE CURRICULUM",
+        headline: "From Field Foraging to Contemporary Surface",
+        body: "A progressive laboratory connecting geological memory to new artistic bodies of work.",
+        highlight: "Field Foraging",
+        highlightColor: "#293BAE",
+        fontFamilyStyle: "sans",
+        theme: "light",
+        accentData: {
+          stepItems: [
+            { num: "01", title: "Soil Foraging", desc: "Riverbed ochres & alluvial clays" },
+            { num: "02", title: "Binder Alchemy", desc: "Tempera, casein & botanical gums" },
+            { num: "03", title: "Public Show", desc: "Exhibition at Cafe Addict Gallery" }
+          ]
+        },
+        images: []
+      },
+      {
+        id: "promo-3",
+        slideIndex: 3,
+        layout: "close_workshop_cta",
+        eyebrow: "PARTICIPATION",
+        headline: "Applications Close February 28 · 6 Fellows Selected",
+        body: "Open to visual artists, ceramicists, architects, and material researchers worldwide.",
+        highlight: "February 28",
+        highlightColor: "#293BAE",
+        fontFamilyStyle: "sans",
+        theme: "light",
+        accentData: {
+          ctaText: "Apply at sapgrain.com/residency",
+          pillCta: { text: "Download Brief ↗" }
+        },
+        images: []
+      }
+    ]
   }
 ];

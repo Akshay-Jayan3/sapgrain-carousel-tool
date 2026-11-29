@@ -8,7 +8,7 @@ A dedicated editorial content creation system built specifically for the **Sapgr
 
 Sapgrain is an art-led creative company connecting traditional artisans, craft heritage, material culture, and contemplative design. The carousel system feels like an independent art and design publication:
 - **Reflective, poetic, and museum-grade**: Avoids generic marketing hype, corporate presentation layouts, and repetitive card designs.
-- **Thoughtful typography**: Uses `Playfair Display` for headlines, `EB Garamond` for body prose, `Inter` for metadata with `letter-spacing: 0.25em`, and `Caveat` for handwriting annotations, with native support for regional scripts (such as Malayalam).
+- **Thoughtful typography**: Uses `EB Garamond` for timeless editorial headlines, pull-quotes, and reading prose, `Inter` for crisp UI elements and metadata, and `Caveat` for handwriting annotations, with native support for regional scripts (such as Malayalam).
 - **Archival tactile surfaces**: Subtle paper grain texture overlay and wax-seal motif (`#7A1D14`).
 
 ---

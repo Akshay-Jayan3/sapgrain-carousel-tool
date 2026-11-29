@@ -108,16 +108,98 @@ export const BrandSettingsModal: React.FC<BrandSettingsModalProps> = ({
             </div>
           </div>
 
+          {/* 3. Typography Scale & Hierarchy */}
+          <div>
+            <h3 className="font-display text-lg font-bold text-stone-900 mb-3">
+              3. Modular Typography Scale (1080×1350 px Base)
+            </h3>
+            <div className="border border-stone-200 rounded-lg overflow-hidden bg-white text-xs">
+              <table className="w-full text-left border-collapse">
+                <thead className="bg-stone-50 border-b border-stone-200 text-stone-500 font-mono text-[10px] uppercase tracking-wider">
+                  <tr>
+                    <th className="p-3">Role</th>
+                    <th className="p-3">Font Family</th>
+                    <th className="p-3">Size & Weight</th>
+                    <th className="p-3">Sample Preview</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-stone-100 text-stone-800">
+                  <tr>
+                    <td className="p-3 font-mono font-bold text-[#293BAE]">Display Hook</td>
+                    <td className="p-3 font-mono text-stone-500">EB Garamond / Inter</td>
+                    <td className="p-3 font-mono">72–88px · 700</td>
+                    <td className="p-3 font-display font-bold text-base truncate max-w-[200px]">Space is Only Thought</td>
+                  </tr>
+                  <tr>
+                    <td className="p-3 font-mono font-bold text-[#E96842]">Pull-Quote</td>
+                    <td className="p-3 font-mono text-stone-500">EB Garamond (Italic)</td>
+                    <td className="p-3 font-mono">56–68px · 400 Italic</td>
+                    <td className="p-3 font-serif italic text-base truncate max-w-[200px]">“The shadow is truer than the body”</td>
+                  </tr>
+                  <tr>
+                    <td className="p-3 font-mono font-bold text-[#2D6B5E]">Pill CTA</td>
+                    <td className="p-3 font-mono text-stone-500">Inter (font-ui)</td>
+                    <td className="p-3 font-mono">20–22px · 700 Bold</td>
+                    <td className="p-3">
+                      <span className="px-3 py-1 rounded-full bg-[#FF2E93] text-white font-ui font-bold text-xs inline-flex items-center gap-1 shadow-2xs">
+                        Swipe through the walls →
+                      </span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="p-3 font-mono font-bold text-stone-600">Body Prose</td>
+                    <td className="p-3 font-mono text-stone-500">EB Garamond / Inter</td>
+                    <td className="p-3 font-mono">24–28px · 1.65 line-height</td>
+                    <td className="p-3 font-body text-xs text-stone-600 truncate max-w-[200px]">Long before synthetic paint tubes...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* 4. The 6 Signature Brand Moats */}
+          <div>
+            <h3 className="font-display text-lg font-bold text-stone-900 mb-3">
+              4. The 6 Unique Sapgrain Signature Touches
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div className="p-3.5 rounded-lg border border-stone-200 bg-stone-50 space-y-1">
+                <span className="text-xs font-mono uppercase font-bold text-[#293BAE] block">1. Regional Craft Glyph</span>
+                <p className="text-xs text-stone-600 leading-snug">Native script badges (Malayalam, Tamil) alongside English eyebrows to honor geographic artisan lineage.</p>
+              </div>
+              <div className="p-3.5 rounded-lg border border-stone-200 bg-stone-50 space-y-1">
+                <span className="text-xs font-mono uppercase font-bold text-[#FF2E93] block">2. Keyword Glow Highlighter</span>
+                <p className="text-xs text-stone-600 leading-snug">Illuminate 1–3 high-tension words in vibrant swatches so fast-scrolling audiences stop immediately.</p>
+              </div>
+              <div className="p-3.5 rounded-lg border border-stone-200 bg-stone-50 space-y-1">
+                <span className="text-xs font-mono uppercase font-bold text-[#7A1D14] block">3. Terracotta Wax Seal</span>
+                <p className="text-xs text-stone-600 leading-snug">Monogrammed wax stamp communicating authentic master craft verification and editorial authority.</p>
+              </div>
+              <div className="p-3.5 rounded-lg border border-stone-200 bg-stone-50 space-y-1">
+                <span className="text-xs font-mono uppercase font-bold text-[#E96842] block">4. Mixed-Case Tactile Pills</span>
+                <p className="text-xs text-stone-600 leading-snug">Fitts's Law-compliant, high-contrast action buttons in natural sentence case with directional arrows.</p>
+              </div>
+              <div className="p-3.5 rounded-lg border border-stone-200 bg-stone-50 space-y-1">
+                <span className="text-xs font-mono uppercase font-bold text-[#0A58F6] block">5. Blueprint Grid & Memos</span>
+                <p className="text-xs text-stone-600 leading-snug">Tactile drafting lines and floating Post-it notes for design thinking, workshops, and raw ideas.</p>
+              </div>
+              <div className="p-3.5 rounded-lg border border-stone-200 bg-stone-50 space-y-1">
+                <span className="text-xs font-mono uppercase font-bold text-stone-800 block">6. Museum Matting & Scrims</span>
+                <p className="text-xs text-stone-600 leading-snug">Dual top & bottom protective gradients preserving 100% legibility of mastheads, numbers, and captions.</p>
+              </div>
+            </div>
+          </div>
+
           {/* Reference Typographic Rules */}
           <div>
             <h3 className="font-display text-lg font-bold text-stone-900 mb-3">
-              3. Visual Hook & Engagement Rules
+              5. Cognitive Psychology & Visual Laws
             </h3>
             <div className="p-4 rounded border bg-stone-50 space-y-2 text-xs font-mono text-stone-700 leading-relaxed">
-              <p>• <strong>Keyword Glow</strong>: Highlight single core phrases with Electric Magenta (`#FF2E93`) or Cobalt (`#293BAE`) so people scrolling Instagram stop immediately.</p>
-              <p>• <strong>Pill Buttons</strong>: End slides with clean rounded action pills: `Now, the artists →` or `What's the idea? →` or `asign.art`.</p>
-              <p>• <strong>Bottom Pagination Dots</strong>: Every slide features sleek indicator dots (`•••••••`) highlighting current slide progress.</p>
-              <p>• <strong>Tactile Grid & Memos</strong>: Use the Blueprint theme with Post-it Sticky notes when discussing ideas, design experiments, and studio thinking.</p>
+              <p>• <strong>Bouma Effect (Word Recognition)</strong>: Never use all-caps monospace for action prose. Sentence case preserves word silhouettes, boosting reading speed by 300%.</p>
+              <p>• <strong>WCAG 2.1 AA/AAA Contrast</strong>: Automated luminance checking dynamically assigns pure white or deep ink to ensure minimum 4.5:1 ratio across all swatches.</p>
+              <p>• <strong>Hick's Law</strong>: Single dominant focal point per slide. Keep narrative copy between 18 and 38 words for maximum retention.</p>
+              <p>• <strong>Full Specification</strong>: Detailed guidelines are documented in <code className="bg-stone-200 px-1 py-0.5 rounded text-stone-900">DESIGN_SYSTEM.md</code>.</p>
             </div>
           </div>
         </div>

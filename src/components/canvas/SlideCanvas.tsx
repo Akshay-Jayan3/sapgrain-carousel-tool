@@ -2,6 +2,7 @@ import React from "react";
 import { SlideData } from "../../types/carousel";
 import { HighlightText } from "./HighlightText";
 import { WaxSeal } from "./WaxSeal";
+import { PillButton } from "./PillButton";
 
 interface SlideCanvasProps {
   slide: SlideData;
@@ -241,16 +242,20 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
             >
               SAPGRAIN
             </span>
-            <span
-              className="w-1.5 h-1.5 rounded-full"
-              style={{ backgroundColor: isFullBleed ? "rgba(255,255,255,0.35)" : borderColor }}
-            />
-            <span
-              className="text-xs uppercase tracking-[0.25em] font-semibold font-mono"
-              style={{ color: isFullBleed ? "rgba(255,255,255,0.85)" : metaColor }}
-            >
-              {slide.eyebrow || "THE IDEA"}
-            </span>
+            {slide.eyebrow && slide.eyebrow.trim().length > 0 && (
+              <>
+                <span
+                  className="w-1.5 h-1.5 rounded-full"
+                  style={{ backgroundColor: isFullBleed ? "rgba(255,255,255,0.35)" : borderColor }}
+                />
+                <span
+                  className="text-xs uppercase tracking-[0.25em] font-semibold font-mono"
+                  style={{ color: isFullBleed ? "rgba(255,255,255,0.85)" : metaColor }}
+                >
+                  {slide.eyebrow}
+                </span>
+              </>
+            )}
           </div>
 
           <div className="flex items-center gap-3">
@@ -289,9 +294,11 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
           {slide.layout === "bold_typography_hook" && (
             <div className="flex flex-col justify-between h-full py-8 space-y-8">
               <div className="space-y-6 max-w-3xl">
-                <span className="text-xs font-mono uppercase tracking-[0.3em] font-bold" style={{ color: activeHighlightColor }}>
-                  {slide.eyebrow || "THE QUESTION"}
-                </span>
+                {slide.eyebrow && (
+                  <span className="text-xs font-mono uppercase tracking-[0.3em] font-bold" style={{ color: activeHighlightColor }}>
+                    {slide.eyebrow}
+                  </span>
+                )}
                 <h1 className={`text-7xl lg:text-8xl leading-[1.08] tracking-tight uppercase ${headlineFontClass}`}>
                   <HighlightText
                     text={slide.headline}
@@ -309,15 +316,12 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
 
               {/* Pill Button CTA */}
               <div className="pt-6">
-                <span
-                  className="px-8 py-4 rounded-full text-sm uppercase tracking-widest font-bold inline-flex items-center gap-2 shadow-lg font-mono"
-                  style={{
-                    backgroundColor: isBlueprint ? "#FFFFFF" : activeHighlightColor,
-                    color: isBlueprint ? "#0A58F6" : "#FFFFFF"
-                  }}
-                >
-                  <span>{slide.accentData?.pillCta?.text || "Swipe through the walls →"}</span>
-                </span>
+                <PillButton
+                  text={slide.accentData?.pillCta?.text || "Swipe through the walls →"}
+                  variant="solid"
+                  accentColor={isBlueprint ? "#FFFFFF" : activeHighlightColor}
+                  isDarkCanvas={isBlueprint || isDark || isEspresso}
+                />
               </div>
             </div>
           )}
@@ -352,17 +356,13 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
               </div>
 
               {/* Pill Action Button */}
-              <div>
-                <span
-                  className="px-6 py-3 rounded-full border text-xs font-mono uppercase tracking-widest font-semibold inline-flex items-center gap-2 transition-all shadow-xs"
-                  style={{
-                    borderColor: activeHighlightColor,
-                    color: activeHighlightColor,
-                    backgroundColor: `${activeHighlightColor}15`
-                  }}
-                >
-                  <span>{slide.accentData?.pillCta?.text || "Now, the artists →"}</span>
-                </span>
+              <div className="pt-2">
+                <PillButton
+                  text={slide.accentData?.pillCta?.text || "Now, the artists →"}
+                  variant="auto"
+                  accentColor={activeHighlightColor}
+                  isDarkCanvas={isDark || isEspresso}
+                />
               </div>
             </div>
           )}
@@ -438,10 +438,13 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
                     </p>
                   )}
 
-                  <div className="pt-2">
-                    <span className="px-5 py-2.5 rounded-full border border-white/20 text-xs font-mono tracking-widest uppercase inline-block">
-                      {slide.accentData?.pillCta?.text || "asign.art"}
-                    </span>
+                  <div className="pt-3">
+                    <PillButton
+                      text={slide.accentData?.pillCta?.text || "asign.art ↗"}
+                      variant="glass"
+                      accentColor={activeHighlightColor}
+                      isDarkCanvas={true}
+                    />
                   </div>
                 </div>
 
@@ -483,12 +486,14 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
           {slide.layout === "hook" && (
             <div className="flex flex-col justify-between h-full py-2 space-y-4">
               <div className="space-y-3">
-                <span
-                  className="text-xs uppercase tracking-[0.3em] font-bold font-mono"
-                  style={{ color: activeHighlightColor }}
-                >
-                  {slide.eyebrow || "THE SHOW · CONTEMPORARY ARCHIVE"}
-                </span>
+                {slide.eyebrow && (
+                  <span
+                    className="text-xs uppercase tracking-[0.3em] font-bold font-mono"
+                    style={{ color: activeHighlightColor }}
+                  >
+                    {slide.eyebrow}
+                  </span>
+                )}
                 <h1 className={`text-5xl lg:text-6xl leading-[1.12] ${headlineFontClass}`}>
                   <HighlightText
                     text={slide.headline}
@@ -514,17 +519,13 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
 
               {/* Pill Button */}
               {slide.accentData?.pillCta?.text && (
-                <div>
-                  <span
-                    className="px-6 py-2.5 rounded-full border text-xs font-mono uppercase tracking-widest font-semibold inline-flex items-center gap-1.5 shadow-xs"
-                    style={{
-                      borderColor: activeHighlightColor,
-                      color: activeHighlightColor,
-                      backgroundColor: `${activeHighlightColor}15`
-                    }}
-                  >
-                    <span>{slide.accentData.pillCta.text}</span>
-                  </span>
+                <div className="pt-2">
+                  <PillButton
+                    text={slide.accentData.pillCta.text}
+                    variant="auto"
+                    accentColor={activeHighlightColor}
+                    isDarkCanvas={isDark || isEspresso}
+                  />
                 </div>
               )}
             </div>
@@ -533,12 +534,14 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
           {/* 6. COVER FULL IMAGE (Background is rendered at canvas root, text placed cleanly at bottom) */}
           {slide.layout === "cover_full_image" && (
             <div className="flex flex-col justify-end h-full pb-8 space-y-6 text-[#FBF8F1] max-w-3xl">
-              <span
-                className="text-xs uppercase tracking-[0.3em] font-bold px-3 py-1 rounded inline-block font-mono w-fit"
-                style={{ backgroundColor: `${activeHighlightColor}35`, color: activeHighlightColor }}
-              >
-                {slide.eyebrow || "COVER FEATURE"}
-              </span>
+              {slide.eyebrow && (
+                <span
+                  className="text-xs uppercase tracking-[0.3em] font-bold px-3 py-1 rounded inline-block font-mono w-fit"
+                  style={{ backgroundColor: `${activeHighlightColor}35`, color: activeHighlightColor }}
+                >
+                  {slide.eyebrow}
+                </span>
+              )}
               <h1 className={`text-6xl lg:text-7xl leading-[1.08] ${headlineFontClass}`}>
                 <HighlightText
                   text={slide.headline}
@@ -553,16 +556,13 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
                 </p>
               )}
               {slide.accentData?.pillCta?.text && (
-                <div className="pt-2">
-                  <span
-                    className="px-6 py-3 rounded-full text-xs font-mono uppercase tracking-widest font-bold inline-flex items-center gap-2 shadow-lg"
-                    style={{
-                      backgroundColor: activeHighlightColor,
-                      color: "#FFFFFF"
-                    }}
-                  >
-                    <span>{slide.accentData.pillCta.text}</span>
-                  </span>
+                <div className="pt-4">
+                  <PillButton
+                    text={slide.accentData.pillCta.text}
+                    variant="solid"
+                    accentColor={activeHighlightColor}
+                    isDarkCanvas={true}
+                  />
                 </div>
               )}
             </div>
@@ -572,9 +572,11 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
           {slide.layout === "cover_editorial_headline" && (
             <div className="flex flex-col justify-between h-full py-4 space-y-6">
               <div className="space-y-4">
-                <span className="text-xs uppercase tracking-[0.3em] font-bold font-mono" style={{ color: activeHighlightColor }}>
-                  {slide.eyebrow || "SAPGRAIN MONOGRAPH"}
-                </span>
+                {slide.eyebrow && (
+                  <span className="text-xs uppercase tracking-[0.3em] font-bold font-mono" style={{ color: activeHighlightColor }}>
+                    {slide.eyebrow}
+                  </span>
+                )}
                 <h1 className={`text-6xl lg:text-7xl leading-[1.08] ${headlineFontClass}`}>
                   <HighlightText
                     text={slide.headline}
@@ -645,17 +647,13 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
                   </p>
                 )}
                 {slide.accentData?.pillCta?.text && (
-                  <div className="pt-2">
-                    <span
-                      className="px-6 py-3 rounded-full border text-xs font-mono uppercase tracking-widest font-bold inline-block shadow-xs"
-                      style={{
-                        borderColor: activeHighlightColor,
-                        color: activeHighlightColor,
-                        backgroundColor: `${activeHighlightColor}12`
-                      }}
-                    >
-                      {slide.accentData.pillCta.text}
-                    </span>
+                  <div className="pt-4">
+                    <PillButton
+                      text={slide.accentData.pillCta.text}
+                      variant="auto"
+                      accentColor={activeHighlightColor}
+                      isDarkCanvas={isDark || isEspresso}
+                    />
                   </div>
                 )}
               </div>
@@ -1055,19 +1053,19 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
               )}
 
               {/* Action Buttons: Solid and Outline */}
-              <div className="flex flex-col sm:flex-row items-center gap-3 pt-4">
-                <div
-                  className="px-8 py-4 rounded-full font-mono text-sm uppercase tracking-wider font-bold shadow-lg"
-                  style={{
-                    backgroundColor: activeHighlightColor,
-                    color: "#FFFFFF"
-                  }}
-                >
-                  {slide.accentData?.ctaText || "Explore at sapgrain.com"}
-                </div>
-                <div className="px-6 py-4 rounded-full border border-stone-300 font-mono text-xs uppercase tracking-wider font-semibold text-stone-600">
-                  Save & share ↗
-                </div>
+              <div className="flex flex-col sm:flex-row items-center gap-4 pt-6">
+                <PillButton
+                  text={slide.accentData?.ctaText || "Explore at sapgrain.com"}
+                  variant="solid"
+                  accentColor={activeHighlightColor}
+                  isDarkCanvas={isDark || isEspresso || isFullBleed}
+                />
+                <PillButton
+                  text="Save & share ↗"
+                  variant="glass"
+                  accentColor={activeHighlightColor}
+                  isDarkCanvas={isDark || isEspresso || isFullBleed}
+                />
               </div>
             </div>
           )}

@@ -46,8 +46,9 @@
   --sg-ink-3: #6B6055;        /* Secondary Metadata */
   --sg-ink-4: #9A8E80;        /* Muted Eyebrows */
 
-  /* ── 5. FONTS ── */
-  --font-display: 'Playfair Display', Georgia, serif;
+  /* ── 5. FONTS: Pure Humanist & Editorial Lineage ── */
+  --font-display: 'EB Garamond', Georgia, serif;
+  --font-serif: 'EB Garamond', Georgia, serif;
   --font-body: 'EB Garamond', Georgia, serif;
   --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
   --font-hand: 'Caveat', cursive;
