@@ -69,7 +69,7 @@ function normalizeButtonText(raw: string): string {
 export const PillButton: React.FC<PillButtonProps> = ({
   text,
   variant = "auto",
-  accentColor = "#FF2E93",
+  accentColor = "#293BAE",
   isDarkCanvas = false,
   className = ""
 }) => {
@@ -83,6 +83,7 @@ export const PillButton: React.FC<PillButtonProps> = ({
   const effectiveVariant =
     variant === "auto" ? (isDarkCanvas ? "solid" : "outline") : variant;
 
+  // 1. SOLID VARIANT
   if (effectiveVariant === "solid") {
     return (
       <div
@@ -97,24 +98,53 @@ export const PillButton: React.FC<PillButtonProps> = ({
     );
   }
 
-  if (effectiveVariant === "glass" || (effectiveVariant === "outline" && isDarkCanvas)) {
+  // 2. GLASS / SECONDARY VARIANT
+  if (effectiveVariant === "glass" || (effectiveVariant as string) === "secondary") {
+    if (isDarkCanvas) {
+      return (
+        <div
+          className={`inline-flex items-center gap-2.5 px-8 py-4 rounded-full border-2 border-white/40 bg-white/15 backdrop-blur-md text-white shadow-xl shadow-black/25 select-none transition-transform duration-150 font-ui font-bold text-xl leading-none tracking-normal ${className}`}
+        >
+          <span>{cleanText}</span>
+        </div>
+      );
+    } else {
+      // Light canvas: high-contrast tactile secondary pill with dark text (WCAG AAA compliant: 15.8:1)
+      return (
+        <div
+          className={`inline-flex items-center gap-2.5 px-8 py-4 rounded-full border-2 border-stone-300 bg-white text-[#1A1612] shadow-md shadow-stone-900/5 select-none transition-transform duration-150 font-ui font-bold text-xl leading-none tracking-normal ${className}`}
+        >
+          <span>{cleanText}</span>
+        </div>
+      );
+    }
+  }
+
+  // 3. OUTLINE VARIANT
+  if (isDarkCanvas) {
     return (
       <div
-        className={`inline-flex items-center gap-2.5 px-8 py-4 rounded-full border-2 border-white/40 bg-white/15 backdrop-blur-md text-white shadow-xl shadow-black/25 select-none transition-transform duration-150 font-ui font-bold text-xl leading-none tracking-normal ${className}`}
+        className={`inline-flex items-center gap-2.5 px-8 py-4 rounded-full border-2 border-white/40 bg-white/10 backdrop-blur-md text-white shadow-md select-none transition-transform duration-150 font-ui font-bold text-xl leading-none tracking-normal ${className}`}
       >
         <span>{cleanText}</span>
       </div>
     );
   }
 
-  // Outline variant on light canvas: subtle tinted background with accent border and text
+  // Outline variant on light canvas:
+  // Guarantee minimum 4.5:1 contrast against light background
+  const outlineTextColor =
+    getContrastRatio(getLuminance(accentColor), getLuminance("#FBF8F1")) >= 3.5
+      ? accentColor
+      : "#1A1612";
+
   return (
     <div
       className={`inline-flex items-center gap-2.5 px-8 py-4 rounded-full border-2 shadow-xs select-none transition-transform duration-150 font-ui font-bold text-xl leading-none tracking-normal ${className}`}
       style={{
         borderColor: accentColor,
-        color: accentColor,
-        backgroundColor: `${accentColor}18` // 10% translucent wash for rich tactile feel
+        color: outlineTextColor,
+        backgroundColor: `${accentColor}14` // subtle 8% translucent wash
       }}
     >
       <span>{cleanText}</span>

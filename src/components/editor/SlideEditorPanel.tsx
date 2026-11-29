@@ -32,11 +32,11 @@ export const SlideEditorPanel: React.FC<SlideEditorPanelProps> = ({
     { id: "dark", label: "Obsidian Dark", bg: "#1A1612", text: "#FFFFFF" }
   ];
 
-  // Creative Highlight Colors (From reference images & brand specification)
+  // Creative Highlight Colors (From brand specification)
   const highlightColors = [
-    { name: "Electric Magenta", hex: "#FF2E93" },
     { name: "Cobalt Blue", hex: "#293BAE" },
     { name: "Vermilion Red", hex: "#E96842" },
+    { name: "Sap Green", hex: "#3D5A2A" },
     { name: "Pigment Lime", hex: "#C5D65B" },
     { name: "Soft Violet", hex: "#B9A1D5" },
     { name: "Canary Yellow", hex: "#FFD600" },
@@ -127,7 +127,7 @@ export const SlideEditorPanel: React.FC<SlideEditorPanelProps> = ({
         {/* 2. Highlight Color Swatches */}
         <div>
           <label className="text-[11px] font-mono uppercase tracking-[0.2em] text-stone-600 block mb-2 font-bold flex items-center gap-1.5">
-            <Sparkles size={13} className="text-[#FF2E93]" />
+            <Sparkles size={13} className="text-[#293BAE]" />
             <span>Keyword Glow Highlight</span>
           </label>
           <div className="flex items-center gap-2 flex-wrap">
@@ -211,7 +211,7 @@ export const SlideEditorPanel: React.FC<SlideEditorPanelProps> = ({
 
         {/* Highlight Word / Phrase */}
         <div>
-          <label className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#FF2E93] block mb-1.5 font-bold">
+          <label className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#293BAE] block mb-1.5 font-bold">
             Highlight Word to Glow in Color
           </label>
           <input
@@ -219,7 +219,7 @@ export const SlideEditorPanel: React.FC<SlideEditorPanelProps> = ({
             value={slide.highlight || ""}
             onChange={(e) => onUpdateSlide({ highlight: e.target.value })}
             placeholder="e.g. think it into existence"
-            className="w-full px-3 py-2 text-xs rounded border border-[#FF2E93]/40 bg-white text-stone-900 focus:border-[#FF2E93] focus:outline-none font-medium"
+            className="w-full px-3 py-2 text-xs rounded border border-[#293BAE]/40 bg-white text-stone-900 focus:border-[#293BAE] focus:outline-none font-medium"
           />
         </div>
 

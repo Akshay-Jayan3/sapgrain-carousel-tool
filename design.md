@@ -73,11 +73,10 @@ The Sapgrain color system provides an expressive, accessible palette organized i
 │                      #EDE5D3 · Sand-3 (Ochre)       #1A1612 · Earth-1 (Dark)│
 │                      #1B110B · Espresso             #0A58F6 · Blueprint Grid│
 │                                                                             │
-│  [ ACCENTS ]         #E96842 · Vermilion            #FF2E93 · Magenta       │
+│  [ ACCENTS ]         #E96842 · Vermilion            #3D5A2A · Sap Green     │
 │                      #B9A1D5 · Soft Violet          #C5D65B · Pigment Lime  │
 │                      #F3EFAE · Canvas Yellow        #FFD600 · Canary Yellow │
-│                      #526B68 · Mineral Slate        #3D5A2A · Sap Green     │
-│                      #7A1D14 · Terracotta Seal                              │
+│                      #526B68 · Mineral Slate        #7A1D14 · Terracotta Seal│
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -97,12 +96,11 @@ The Sapgrain color system provides an expressive, accessible palette organized i
 ### 3.4 Expressive Content Accents (Contextual Toolkit)
 Select 1 to 2 accents per carousel based on the photography and emotional tone:
 - **Warm Vermilion (`--sg-vermilion: #E96842`)**: Craft discoveries, warm pull-quotes, pigment callouts, and attention stamps.
-- **Electric Magenta (`--sg-magenta: #FF2E93`)**: Contemporary art hooks, gallery shows, and energetic modern statements.
+- **Sap Green (`--sg-sap: #3D5A2A`)**: Botanical dyes, sustainability, living pigments, and organic material processes.
 - **Soft Violet (`--sg-violet: #B9A1D5`) / Lavender (`#EDE5F4`)**: Philosophy, contemplative quotes, and reflective essays.
 - **Pigment Lime (`--sg-lime: #C5D65B`) / Wash (`#EFF3D3`)**: Material experiments, fresh technique tags, and new arrivals.
 - **Canvas Yellow (`--sg-yellow: #F3EFAE`) / Canary (`#FFD600`)**: Studio notes, ideation memos, and blueprint callouts.
 - **Mineral Slate (`--sg-mineral: #526B68`)**: Historical dates, geographical locations, and geological material notes.
-- **Sap Green (`--sg-sap: #3D5A2A`)**: Botanical dyes, sustainability, and organic material processes.
 - **Terracotta Seal (`--sg-seal: #7A1D14`)**: Artisan stamps, master craft certifications, and closing seals.
 
 ### 3.5 Contrast & Relative Luminance Standards
@@ -113,7 +111,7 @@ $$L = 0.2126 \cdot R + 0.7152 \cdot G + 0.0722 \cdot B$$
 where $R, G, B$ are gamma-expanded color channel values.
 
 - **High-Luminance Backgrounds ($L > 0.42$)**: (e.g., Canary Yellow `#FFD600`, Pigment Lime `#C5D65B`, Canvas Yellow `#F3EFAE`, Sand-1 `#FBF8F1`): **Text MUST be Deep Ink `#1A1612`**. White text on these backgrounds is strictly prohibited.
-- **Low-Luminance Backgrounds ($L \le 0.42$)**: (e.g., Cobalt `#293BAE`, Magenta `#FF2E93`, Earth-1 `#1A1612`, Espresso `#1B110B`, Blueprint `#0A58F6`): **Text MUST be Pure White `#FFFFFF`** or translucent white (`rgba(255, 255, 255, 0.85)`).
+- **Low-Luminance Backgrounds ($L \le 0.42$)**: (e.g., Cobalt `#293BAE`, Earth-1 `#1A1612`, Espresso `#1B110B`, Blueprint `#0A58F6`): **Text MUST be Pure White `#FFFFFF`** or translucent white (`rgba(255, 255, 255, 0.85)`).
 - **Text on Photography**: Direct text over photos without scrims is prohibited. Any text over photography must have either a dedicated gradient scrim, a glass placard (`backdrop-blur-md`), or a solid matting card.
 
 ---
@@ -303,7 +301,7 @@ The six Sapgrain categories require distinct editorial treatments. Avoid making 
   3. *Visual Anchor*: Large photographic evidence (`content_full_width_image`).
   4. *The Shift / Turning Point*: Inverted dark slide (`dark`) exploring the underlying philosophical tension.
   5. *Closing Thought*: Resonant closing statement and discussion prompt (`close`).
-- **Visual Palette**: High contrast (Sand-1 transitioning to Earth-1 or Espresso); vibrant keyword glow (`#FF2E93` or `#293BAE`).
+- **Visual Palette**: High contrast (Sand-1 transitioning to Earth-1 or Espresso); vibrant keyword glow (`#293BAE` or `#E96842`).
 
 ### 8.3 Category C: Educational & Discovery Content
 - **Objective**: Help audiences discover artistic techniques, material alchemy, historical pigments, and creative processes.

@@ -3,7 +3,7 @@ import React from "react";
 interface HighlightTextProps {
   text: string;
   highlight?: string;
-  highlightColor?: string; // e.g. #FF2E93, #293BAE, #E96842, #C5D65B
+  highlightColor?: string; // e.g. #293BAE, #E96842, #C5D65B, #3D5A2A
   className?: string;
   highlightClassName?: string;
   as?: "h1" | "h2" | "h3" | "p" | "span" | "div";

@@ -103,7 +103,7 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
   }
 
   // Active highlight color chosen by user or derived
-  const activeHighlightColor = slide.highlightColor || (isBlueprint ? "#FFD600" : isDark || isEspresso ? "#E96842" : "#FF2E93");
+  const activeHighlightColor = slide.highlightColor || (isBlueprint ? "#FFD600" : isDark || isEspresso ? "#E96842" : "#293BAE");
   const primaryImage = slide.images && slide.images.length > 0 ? slide.images[0] : null;
 
   // ── ACTIVE TYPOGRAPHY CLASS RESOLVER ────────────────────────────
@@ -161,6 +161,7 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
   };
 
   const isFullBleed = (slide.layout === "cover_full_image" || slide.layout === "content_full_width_image") && !!primaryImage;
+  const isDarkCanvas = isDark || isEspresso || isCobalt || isBlueprint || isFullBleed;
 
   return (
     <div
@@ -361,7 +362,7 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
                   text={slide.accentData?.pillCta?.text || "Now, the artists →"}
                   variant="auto"
                   accentColor={activeHighlightColor}
-                  isDarkCanvas={isDark || isEspresso}
+                  isDarkCanvas={isDarkCanvas}
                 />
               </div>
             </div>
@@ -524,7 +525,7 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
                     text={slide.accentData.pillCta.text}
                     variant="auto"
                     accentColor={activeHighlightColor}
-                    isDarkCanvas={isDark || isEspresso}
+                    isDarkCanvas={isDarkCanvas}
                   />
                 </div>
               )}
@@ -654,7 +655,7 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
                       text={slide.accentData.pillCta.text}
                       variant="auto"
                       accentColor={activeHighlightColor}
-                      isDarkCanvas={isDark || isEspresso}
+                      isDarkCanvas={isDarkCanvas}
                     />
                   </div>
                 )}
@@ -1080,19 +1081,19 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
                 </p>
               )}
 
-              {/* Action Buttons: Solid and Outline */}
+              {/* Action Buttons: Solid and Secondary */}
               <div className="flex flex-col sm:flex-row items-center gap-4 pt-6">
                 <PillButton
                   text={slide.accentData?.ctaText || "Explore at sapgrain.com"}
                   variant="solid"
                   accentColor={activeHighlightColor}
-                  isDarkCanvas={isDark || isEspresso || isFullBleed}
+                  isDarkCanvas={isDarkCanvas}
                 />
                 <PillButton
                   text="Save & share ↗"
                   variant="glass"
                   accentColor={activeHighlightColor}
-                  isDarkCanvas={isDark || isEspresso || isFullBleed}
+                  isDarkCanvas={isDarkCanvas}
                 />
               </div>
             </div>

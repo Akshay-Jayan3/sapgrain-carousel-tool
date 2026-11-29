@@ -10,7 +10,8 @@ import {
   Eye,
   ChevronDown,
   Plus,
-  FolderOpen
+  FolderOpen,
+  FileSpreadsheet
 } from "lucide-react";
 
 interface HeaderNavProps {
@@ -19,6 +20,7 @@ interface HeaderNavProps {
   onSelectStarterProject: (preset: CarouselProject) => void;
   onNewBlankProject: () => void;
   onOpenAIAgent: () => void;
+  onOpenBulkImport: () => void;
   onOpenBrandSettings: () => void;
   showSafeAreas: boolean;
   onToggleSafeAreas: () => void;
@@ -37,6 +39,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
   onSelectStarterProject,
   onNewBlankProject,
   onOpenAIAgent,
+  onOpenBulkImport,
   onOpenBrandSettings,
   showSafeAreas,
   onToggleSafeAreas,
@@ -161,6 +164,16 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
               </div>
             )}
           </div>
+
+          {/* Bulk Excel Auto-Populate Button */}
+          <button
+            onClick={onOpenBulkImport}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-mono uppercase tracking-wider font-semibold transition-all shadow-xs"
+            title="Auto-populate slides from Excel (.xlsx) or CSV"
+          >
+            <FileSpreadsheet size={13} />
+            <span className="hidden sm:inline">Bulk Excel</span>
+          </button>
 
           {/* AI Editorial Agent Button */}
           <button

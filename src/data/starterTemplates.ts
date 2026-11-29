@@ -30,7 +30,7 @@ export const STARTER_PROJECTS: CarouselProject[] = [
         headline: "Space is only thought.",
         body: "Cafe Addict Art Gallery's second exhibition brings together 7 artists from across India, curated by Bblewrap.",
         highlight: "Space is only thought.",
-        highlightColor: "#FF2E93", // Electric Magenta
+        highlightColor: "#293BAE", // Electric Cobalt
         fontFamilyStyle: "sans",
         theme: "light",
         accentData: {
@@ -46,7 +46,7 @@ export const STARTER_PROJECTS: CarouselProject[] = [
         headline: "We don't occupy space so much as we think it into existence around us.",
         body: "A room feels big or small, warm or cold, not because of its size, but because of what you're thinking while you stand in it.",
         highlight: "think it into existence",
-        highlightColor: "#FF2E93",
+        highlightColor: "#293BAE",
         fontFamilyStyle: "sans",
         theme: "light",
         accentData: {
@@ -64,7 +64,7 @@ export const STARTER_PROJECTS: CarouselProject[] = [
         headline: "Coffee in one hand, contemporary art on every wall.",
         body: "This Edappally café's new show runs till February. Experience living art outside the white cube.",
         highlight: "contemporary art",
-        highlightColor: "#FF2E93",
+        highlightColor: "#293BAE",
         fontFamilyStyle: "sans",
         theme: "dark",
         accentData: {
@@ -80,7 +80,7 @@ export const STARTER_PROJECTS: CarouselProject[] = [
         headline: "Go where life's around.",
         body: "Events, food, and hidden creative stories from your city. Discover independent spaces on Sapgrain.",
         highlight: "life's around.",
-        highlightColor: "#FF2E93",
+        highlightColor: "#293BAE",
         fontFamilyStyle: "sans",
         theme: "dark",
         accentData: {

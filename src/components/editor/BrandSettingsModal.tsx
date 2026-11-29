@@ -51,10 +51,10 @@ export const BrandSettingsModal: React.FC<BrandSettingsModalProps> = ({
                 <p className="text-[11px] font-mono opacity-80 mt-1">#E96842 · Craft Discovery</p>
                 <span className="text-[9px] uppercase tracking-wider block mt-2 opacity-70">Pull quotes & Attention</span>
               </div>
-              <div className="p-3.5 rounded-lg bg-[#FF2E93] text-white shadow-xs">
-                <span className="text-xs font-mono uppercase font-bold block">Gallery Magenta</span>
-                <p className="text-[11px] font-mono opacity-80 mt-1">#FF2E93 · Modern Pop</p>
-                <span className="text-[9px] uppercase tracking-wider block mt-2 opacity-70">Show Hooks & Pills</span>
+              <div className="p-3.5 rounded-lg bg-[#3D5A2A] text-white shadow-xs">
+                <span className="text-xs font-mono uppercase font-bold block">Sap Green</span>
+                <p className="text-[11px] font-mono opacity-80 mt-1">#3D5A2A · Botanical</p>
+                <span className="text-[9px] uppercase tracking-wider block mt-2 opacity-70">Organic & Pigments</span>
               </div>
               <div className="p-3.5 rounded-lg bg-[#C5D65B] text-stone-900 shadow-xs">
                 <span className="text-xs font-mono uppercase font-bold block">Pigment Lime</span>
@@ -141,7 +141,7 @@ export const BrandSettingsModal: React.FC<BrandSettingsModalProps> = ({
                     <td className="p-3 font-mono text-stone-500">Inter (font-ui)</td>
                     <td className="p-3 font-mono">20–22px · 700 Bold</td>
                     <td className="p-3">
-                      <span className="px-3 py-1 rounded-full bg-[#FF2E93] text-white font-ui font-bold text-xs inline-flex items-center gap-1 shadow-2xs">
+                      <span className="px-3 py-1 rounded-full bg-[#293BAE] text-white font-ui font-bold text-xs inline-flex items-center gap-1 shadow-2xs">
                         Swipe through the walls →
                       </span>
                     </td>
@@ -168,7 +168,7 @@ export const BrandSettingsModal: React.FC<BrandSettingsModalProps> = ({
                 <p className="text-xs text-stone-600 leading-snug">Native script badges (Malayalam, Tamil) alongside English eyebrows to honor geographic artisan lineage.</p>
               </div>
               <div className="p-3.5 rounded-lg border border-stone-200 bg-stone-50 space-y-1">
-                <span className="text-xs font-mono uppercase font-bold text-[#FF2E93] block">2. Keyword Glow Highlighter</span>
+                <span className="text-xs font-mono uppercase font-bold text-[#E96842] block">2. Keyword Glow Highlighter</span>
                 <p className="text-xs text-stone-600 leading-snug">Illuminate 1–3 high-tension words in vibrant swatches so fast-scrolling audiences stop immediately.</p>
               </div>
               <div className="p-3.5 rounded-lg border border-stone-200 bg-stone-50 space-y-1">

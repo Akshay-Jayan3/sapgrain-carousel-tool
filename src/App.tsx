@@ -10,6 +10,7 @@ import { LayoutPickerModal } from "./components/editor/LayoutPickerModal";
 import { AssetLibraryModal } from "./components/editor/AssetLibraryModal";
 import { AIGeneratorModal } from "./components/editor/AIGeneratorModal";
 import { BrandSettingsModal } from "./components/editor/BrandSettingsModal";
+import { BulkImportModal } from "./components/editor/BulkImportModal";
 import { CanvasZoomDock } from "./components/canvas/CanvasZoomDock";
 import {
   exportSingleSlidePNG,
@@ -46,6 +47,7 @@ export function App() {
   const [layoutPickerMode, setLayoutPickerMode] = useState<"change" | "add">("change");
   const [isAssetLibraryOpen, setIsAssetLibraryOpen] = useState<boolean>(false);
   const [isAIAgentOpen, setIsAIAgentOpen] = useState<boolean>(false);
+  const [isBulkImportOpen, setIsBulkImportOpen] = useState<boolean>(false);
   const [isBrandSettingsOpen, setIsBrandSettingsOpen] = useState<boolean>(false);
 
   // Export Progress State
@@ -407,6 +409,7 @@ export function App() {
         }}
         onNewBlankProject={handleNewBlankProject}
         onOpenAIAgent={() => setIsAIAgentOpen(true)}
+        onOpenBulkImport={() => setIsBulkImportOpen(true)}
         onOpenBrandSettings={() => setIsBrandSettingsOpen(true)}
         showSafeAreas={showSafeAreas}
         onToggleSafeAreas={() => setShowSafeAreas(!showSafeAreas)}
@@ -524,6 +527,17 @@ export function App() {
       <BrandSettingsModal
         isOpen={isBrandSettingsOpen}
         onClose={() => setIsBrandSettingsOpen(false)}
+      />
+
+      <BulkImportModal
+        isOpen={isBulkImportOpen}
+        onClose={() => setIsBulkImportOpen(false)}
+        currentProject={project}
+        onApplyPopulatedProject={(newProject) => {
+          setProject(newProject);
+          setActiveSlideIndex(0);
+          setTimeout(() => fitToScreen(), 50);
+        }}
       />
 
       {/* ── 4. EXPORT PROGRESS OVERLAY ───────────────────────────────── */}

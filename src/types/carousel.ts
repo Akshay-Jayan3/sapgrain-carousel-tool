@@ -122,7 +122,7 @@ export interface SlideData {
   headline: string;
   body: string;
   highlight?: string;
-  highlightColor?: string; // e.g. #293BAE, #E96842, #FF2E93, #C5D65B, #F3EFAE
+  highlightColor?: string; // e.g. #293BAE, #E96842, #3D5A2A, #C5D65B, #F3EFAE
   fontFamilyStyle?: "sans" | "serif" | "marker";
   theme: SlideTheme;
   accentData: AccentData;
