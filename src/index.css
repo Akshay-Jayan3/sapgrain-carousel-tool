@@ -46,7 +46,7 @@
   /* ── 5. FONTS: Pure Humanist & Editorial Lineage ── */
   --font-display: 'EB Garamond', Georgia, serif;
   --font-serif: 'EB Garamond', Georgia, serif;
-  --font-body: 'EB Garamond', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
   --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
   --font-hand: 'Caveat', cursive;
   --font-malayalam: 'Noto Sans Malayalam', sans-serif;

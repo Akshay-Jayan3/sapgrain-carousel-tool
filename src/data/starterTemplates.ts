@@ -30,11 +30,11 @@ export const STARTER_PROJECTS: CarouselProject[] = [
         headline: "Space is only thought.",
         body: "Cafe Addict Art Gallery's second exhibition brings together 7 artists from across India, curated by Bblewrap.",
         highlight: "Space is only thought.",
-        highlightColor: "#293BAE", // Electric Cobalt
-        fontFamilyStyle: "sans",
+        highlightColor: "#293BAE", // Sapgrain cobalt accent
+        fontFamilyStyle: "serif",
         theme: "light",
         accentData: {
-          pillCta: { text: "What's the idea? →" }
+          pillCta: { text: "What's the idea?" }
         },
          images: [{ id: "img-1", url: CURATED_ASSETS[1].url, caption: "Rajeev Pulavar in Koonathara" }]
       },
@@ -47,12 +47,12 @@ export const STARTER_PROJECTS: CarouselProject[] = [
         body: "A room feels big or small, warm or cold, not because of its size, but because of what you're thinking while you stand in it.",
         highlight: "think it into existence",
         highlightColor: "#293BAE",
-        fontFamilyStyle: "sans",
+        fontFamilyStyle: "serif",
         theme: "light",
         accentData: {
           quoteAuthor: "Bblewrap",
           quoteRole: "curator",
-          pillCta: { text: "Now, the artists →" }
+          pillCta: { text: "Meet the artists" }
         },
         images: []
       },
@@ -65,10 +65,10 @@ export const STARTER_PROJECTS: CarouselProject[] = [
         body: "This Edappally café's new show runs till February. Experience living art outside the white cube.",
         highlight: "contemporary art",
         highlightColor: "#293BAE",
-        fontFamilyStyle: "sans",
+        fontFamilyStyle: "serif",
         theme: "dark",
         accentData: {
-          pillCta: { text: "Swipe through the walls →" }
+          pillCta: { text: "Swipe through the walls" }
         },
         images: [{ id: "space-img-2", url: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1200&q=80", caption: "Edappally Gallery Space" }]
       },
@@ -81,11 +81,11 @@ export const STARTER_PROJECTS: CarouselProject[] = [
         body: "Events, food, and hidden creative stories from your city. Discover independent spaces on Sapgrain.",
         highlight: "life's around.",
         highlightColor: "#293BAE",
-        fontFamilyStyle: "sans",
+        fontFamilyStyle: "serif",
         theme: "dark",
         accentData: {
           ctaText: "Explore @sapgrain",
-          pillCta: { text: "Save & share ↗" }
+          pillCta: { text: "Save and share" }
         },
         images: []
       }
@@ -124,7 +124,7 @@ export const STARTER_PROJECTS: CarouselProject[] = [
         fontFamilyStyle: "marker",
         theme: "blueprint", // Electric Blue Grid
         accentData: {
-          pillCta: { text: "Here is the shift →" }
+          pillCta: { text: "Here is the shift" }
         },
         images: []
       },
@@ -156,7 +156,7 @@ export const STARTER_PROJECTS: CarouselProject[] = [
         fontFamilyStyle: "marker",
         theme: "blueprint",
         accentData: {
-          pillCta: { text: "Start your board →" }
+          pillCta: { text: "Start your board" }
         },
         images: []
       }
@@ -192,7 +192,7 @@ export const STARTER_PROJECTS: CarouselProject[] = [
         body: "Italian Renaissance painters such as Fra Angelico and Botticelli used it to hold powdered colour together.",
         highlight: "With Egg Yolk",
         highlightColor: "#E96842", // Vermilion
-        fontFamilyStyle: "sans",
+        fontFamilyStyle: "serif",
         theme: "espresso", // Deep chocolate #1B110B
         accentData: {
           pillCta: { text: "asign.art" }
@@ -208,7 +208,7 @@ export const STARTER_PROJECTS: CarouselProject[] = [
         body: "How scientists can still find the egg in a painting centuries later. Long before synthetic paint tubes, artists found nature's strongest protein binder.",
         highlight: "Strange Science",
         highlightColor: "#E96842",
-        fontFamilyStyle: "sans",
+        fontFamilyStyle: "serif",
         theme: "espresso",
         accentData: {
           artworkMeta: {
@@ -216,7 +216,7 @@ export const STARTER_PROJECTS: CarouselProject[] = [
             medium: "Tempera and gold on wood",
             year: "Circa 1490"
           },
-          pillCta: { text: "Read essay on asign.art →" }
+          pillCta: { text: "Read the essay on asign.art" }
         },
         images: [{ id: "egg-img-2", url: "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=1200&q=80", caption: "The Metropolitan Museum of Art" }]
       },
@@ -229,7 +229,7 @@ export const STARTER_PROJECTS: CarouselProject[] = [
         body: "From Renaissance egg yolks to Kerala vegetable soot, discover material culture with Sapgrain.",
         highlight: "Historical Pigments",
         highlightColor: "#E96842",
-        fontFamilyStyle: "sans",
+        fontFamilyStyle: "serif",
         theme: "espresso",
         accentData: {
           ctaText: "Discover the Field Archive",
@@ -272,7 +272,7 @@ export const STARTER_PROJECTS: CarouselProject[] = [
         theme: "light",
         accentData: {
           regionalText: "തോൽപ്പാവക്കൂത്ത്",
-          pillCta: { text: "Meet the master →" }
+          pillCta: { text: "Meet the master" }
         },
         images: [{ id: "img-1", url: CURATED_ASSETS[4].url, caption: "Rajeev Pulavar in Koonathara" }]
       },
@@ -289,7 +289,7 @@ export const STARTER_PROJECTS: CarouselProject[] = [
         accentData: {
           quoteAuthor: "Rajeev Pulavar",
           quoteRole: "13th Generation Master Puppeteer",
-          pillCta: { text: "Explore the chants →" }
+          pillCta: { text: "Explore the chants" }
         },
         images: []
       },
@@ -334,7 +334,7 @@ export const STARTER_PROJECTS: CarouselProject[] = [
         theme: "light",
         accentData: {
           ctaText: "Discover at sapgrain.com",
-          pillCta: { text: "Save & share ↗" }
+          pillCta: { text: "Save and share" }
         },
         images: []
       }
@@ -373,7 +373,7 @@ export const STARTER_PROJECTS: CarouselProject[] = [
         fontFamilyStyle: "serif",
         theme: "espresso",
         accentData: {
-          pillCta: { text: "Discover the object →" }
+          pillCta: { text: "Discover the object" }
         },
         images: [{ id: "prod-img-1", url: CURATED_ASSETS[1].url, caption: "Front-Surface Bell Metal Mirror" }]
       },
@@ -410,7 +410,7 @@ export const STARTER_PROJECTS: CarouselProject[] = [
         theme: "espresso",
         accentData: {
           ctaText: "Inquire at studio@sapgrain.com",
-          pillCta: { text: "Request Spec Sheet ↗" }
+          pillCta: { text: "Request the spec sheet" }
         },
         images: []
       }
@@ -446,10 +446,10 @@ export const STARTER_PROJECTS: CarouselProject[] = [
         body: "Sapgrain invites 6 artists and researchers to explore raw regional minerals in our Nilambur studio laboratory.",
         highlight: "Three Weeks of Earth",
         highlightColor: "#293BAE",
-        fontFamilyStyle: "sans",
+        fontFamilyStyle: "serif",
         theme: "light",
         accentData: {
-          pillCta: { text: "Residency details →" }
+          pillCta: { text: "Residency details" }
         },
         images: [{ id: "promo-img-1", url: CURATED_ASSETS[3].url, caption: "Clay and riverbed minerals" }]
       },
@@ -462,7 +462,7 @@ export const STARTER_PROJECTS: CarouselProject[] = [
         body: "A progressive laboratory connecting geological memory to new artistic bodies of work.",
         highlight: "Field Foraging",
         highlightColor: "#293BAE",
-        fontFamilyStyle: "sans",
+        fontFamilyStyle: "serif",
         theme: "light",
         accentData: {
           stepItems: [
@@ -482,11 +482,11 @@ export const STARTER_PROJECTS: CarouselProject[] = [
         body: "Open to visual artists, ceramicists, architects, and material researchers worldwide.",
         highlight: "February 28",
         highlightColor: "#293BAE",
-        fontFamilyStyle: "sans",
+        fontFamilyStyle: "serif",
         theme: "light",
         accentData: {
           ctaText: "Apply at sapgrain.com/residency",
-          pillCta: { text: "Download Brief ↗" }
+          pillCta: { text: "Download the brief" }
         },
         images: []
       }

@@ -221,12 +221,16 @@ export function App() {
       id: `slide-${Date.now()}`,
       slideIndex: project.slides.length + 1,
       layout: layoutId,
-      eyebrow: "FIELD ARCHIVE · MONOGRAPH",
-      headline: "A New Reflection on Material Craft",
-      body: "Describe the observation, artisan technique, or philosophical insight.",
-      highlight: "Material Craft",
+      eyebrow: layoutId === "close_sapgrain_cta" ? "THE STORY CONTINUES · SAPGRAIN" : "FIELD ARCHIVE · MONOGRAPH",
+      headline: layoutId === "close_sapgrain_cta" ? "Carry this story a little further." : "A New Reflection on Material Craft",
+      body: layoutId === "close_sapgrain_cta"
+        ? "Meet the makers, materials, and living traditions behind this story in the Sapgrain field archive."
+        : "Describe the observation, artisan technique, or philosophical insight.",
+      highlight: layoutId === "close_sapgrain_cta" ? "a little further" : "Material Craft",
       theme: layoutDef.defaultTheme,
-      accentData: {},
+      accentData: layoutId === "close_sapgrain_cta"
+        ? { ctaText: "Explore the field archive →", pillCta: { text: "Follow @sapgrain" } }
+        : {},
       images: []
     };
 
@@ -450,6 +454,7 @@ export function App() {
                 <SlideCanvas
                   slide={currentSlide}
                   totalSlides={project.slides.length}
+                  contentType={project.category}
                   showSafeAreas={showSafeAreas}
                   showGrain={showGrain}
                   scale={scale}

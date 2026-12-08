@@ -24,12 +24,6 @@ export const WaxSeal: React.FC<WaxSealProps> = ({
       {/* Irregular organic outer rim */}
       <div className="absolute inset-[2px] rounded-full border border-white/20" />
       <div className="absolute inset-[4px] rounded-full border border-black/20" />
-      <span
-        className="text-[#FBF8F1] font-serif font-bold italic"
-        style={{ fontSize: size * 0.44 }}
-      >
-        S
-      </span>
     </div>
   );
 };

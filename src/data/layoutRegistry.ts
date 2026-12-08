@@ -632,6 +632,28 @@ export const LAYOUT_REGISTRY: LayoutDefinition[] = [
       cta: true,
       regional: false
     }
+  },
+  {
+    id: "close_sapgrain_cta",
+    name: "Sapgrain End Card",
+    category: "closing",
+    description: "Brand-led final slide with an editorial headline, short invitation, and clear Sapgrain action.",
+    defaultTheme: "dark",
+    recommendedCategories: ["artist_intro", "storytelling", "educational", "product_feature", "behind_the_scenes", "promotional"],
+    supportedFields: {
+      eyebrow: true,
+      headline: true,
+      body: true,
+      highlight: true,
+      image: false,
+      stat: false,
+      quote: false,
+      steps: false,
+      artworkMeta: false,
+      cta: true,
+      regional: false,
+      pillCta: true
+    }
   }
 ];
 

@@ -227,9 +227,9 @@ export const AIGeneratorModal: React.FC<AIGeneratorModalProps> = ({
                         {num} Slides
                       </span>
                       <span className="text-[10px] text-[#6B6055] font-mono block mt-0.5">
-                        {num === 5 && "Hook → Text → Fact → Dark → Close"}
-                        {num === 6 && "Hook → Text → Fact → Quote → Dark → Close"}
-                        {num === 7 && "Hook → Text → Fact → Quote → Dark → Steps → Close"}
+                        {num === 5 && "Hook → Context → Detail → Meaning → Invitation"}
+                        {num === 6 && "Hook → Context → Proof → Voice → Meaning → Invitation"}
+                        {num === 7 && "Hook → Context → Proof → Voice → Meaning → Process → Invitation"}
                       </span>
                     </button>
                   ))}

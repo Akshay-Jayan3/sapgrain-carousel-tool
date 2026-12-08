@@ -66,6 +66,12 @@ export const PRESET_TOPICS: {
 export function generateCarouselFromEditorialAI(input: EditorialPromptInput): StandardCarouselExportJSON {
   const { topic, pillar, slideCount, rawNotes } = input;
   const content = (rawNotes || topic).trim();
+  const noteSentences = content.match(/[^.!?]+[.!?]+|[^.!?]+$/g)?.map((sentence) => sentence.trim()).filter(Boolean) || [content];
+  const evidenceSentence = noteSentences.find((sentence) => /\d/.test(sentence));
+  const contextCopy = noteSentences.slice(0, 2).join(" ");
+  const detailCopy = evidenceSentence || noteSentences[1] || noteSentences[0] || content;
+  const detailNumber = detailCopy.match(/\b\d+(?:\.\d+)?(?:st|nd|rd|th)?(?:\s?[- ]?(?:foot|feet|day|days|year|years|generation|generations|%))?\b/i)?.[0];
+  const practiceCopy = noteSentences.find((sentence) => sentence !== evidenceSentence && sentence !== noteSentences[0]) || noteSentences[0] || content;
 
   // Extract key phrases or names
   const topicWords = topic.split(" ");
@@ -92,7 +98,7 @@ export function generateCarouselFromEditorialAI(input: EditorialPromptInput): St
     layout: "text",
     eyebrow: "THE CONTEXT · MATERIAL ROOTS",
     headline: "The Unhurried Rhythm of Living Craft",
-    body: content.length > 80 ? content.slice(0, 220) + "..." : content,
+    body: contextCopy.length > 260 ? contextCopy.slice(0, 257).replace(/\s+\S*$/, "") + "…" : contextCopy,
     highlight: "Unhurried Rhythm",
     theme: "sand-2",
     accentData: {},
@@ -104,28 +110,27 @@ export function generateCarouselFromEditorialAI(input: EditorialPromptInput): St
     slideIndex: 3,
     layout: "fact",
     eyebrow: "HISTORICAL MEASURE · METRIC",
-    headline: "A Technique Preserved Across Generations",
-    body: "Every step is calibrated by touch and visual memory, resisting the standardized shortcuts of mass production.",
-    highlight: "Preserved Across Generations",
+    headline: "The detail that anchors the story.",
+    body: evidenceSentence || "A field observation, held close to the material and the people who know it.",
+    highlight: "anchors the story",
     theme: "light",
     accentData: {
-      statNumber: "400+ Yrs",
-      statLabel: "Documented Lineage in South Indian Archives"
+      statNumber: detailNumber || "FIELD NOTE",
+      statLabel: evidenceSentence ? "RECORDED IN THE FIELD NOTES" : "A DETAIL TO STAY WITH"
     }
   };
 
   // Slide 4: Development [Quote]
   const slide4 = {
     slideIndex: 4,
-    layout: "quote",
-    eyebrow: "SPOKEN WORDS · ARTISAN TRUTH",
-    headline: "The material already knows the form. The artisan only removes what does not belong.",
-    body: "In the studio, time is measured not by hours on a clock, but by the drying of river clay and the cooling of crucible metal.",
-    highlight: "already knows the form",
+    layout: "content_large_text",
+    eyebrow: "A PRACTICE IN MOTION",
+    headline: "The work is carried forward, one practiced choice at a time.",
+    body: practiceCopy,
+    highlight: "carried forward",
     theme: "sand-3",
     accentData: {
-      quoteAuthor: "Master Practitioner",
-      quoteRole: "Hereditary Custodian"
+      statLabel: "FIELD OBSERVATION"
     }
   };
 
@@ -165,14 +170,20 @@ export function generateCarouselFromEditorialAI(input: EditorialPromptInput): St
   // Final Slide: Close / CTA
   const finalSlide = {
     slideIndex: slideCount,
-    layout: "close",
-    eyebrow: "SAPGRAIN PUBLICATIONS · ARCHIVE",
-    headline: "Preserving Craft as Living Philosophy",
-    body: "Join our ongoing effort to document, support, and collaborate with traditional craft masters across the subcontinent.",
-    highlight: "Living Philosophy",
-    theme: "light",
+    layout: "close_sapgrain_cta",
+    eyebrow: "THE STORY CONTINUES · SAPGRAIN",
+    headline: "Carry this story a little further.",
+    body: "Meet the makers, materials, and living traditions behind this story in the Sapgrain field archive.",
+    highlight: "a little further",
+    theme: "dark",
     accentData: {
-      ctaText: "Explore the Full Archive at sapgrain.com"
+      ctaText:
+        pillar === "Studio Object" ? "Enquire about this edition" :
+        pillar === "The Artist" ? "Meet the maker" :
+        pillar === "Behind Sapgrain" ? "Follow the fieldwork" :
+        pillar === "The Question" ? "Join the conversation" :
+        "Explore the field archive",
+      pillCta: { text: "Follow @sapgrain" }
     }
   };
 

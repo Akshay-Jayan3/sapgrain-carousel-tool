@@ -47,7 +47,8 @@ export type SlideLayoutType =
   | "close_explore_cta"
   | "close_product_cta"
   | "close_workshop_cta"
-  | "close_brand_imprint";
+  | "close_brand_imprint"
+  | "close_sapgrain_cta";
 
 export type SlideTheme =
   | "light"        // Sand-1 Cream (#FBF8F1)

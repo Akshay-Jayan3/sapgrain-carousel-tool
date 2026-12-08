@@ -22,25 +22,17 @@ export const SlideEditorPanel: React.FC<SlideEditorPanelProps> = ({
   // Rich creative themes
   const themes: { id: SlideTheme; label: string; bg: string; text: string; isGrid?: boolean }[] = [
     { id: "light", label: "Cream Canvas", bg: "#FBF8F1", text: "#1A1612" },
-    { id: "sand-2", label: "Sand Card", bg: "#F5F0E6", text: "#1A1612" },
-    { id: "blueprint", label: "Blueprint Grid", bg: "#0A58F6", text: "#FFFFFF", isGrid: true },
-    { id: "espresso", label: "Dark Espresso", bg: "#1B110B", text: "#FAF7F2" },
-    { id: "cobalt", label: "Klein Cobalt", bg: "#293BAE", text: "#FFFFFF" },
-    { id: "violet", label: "Soft Violet", bg: "#EDE5F4", text: "#1A1612" },
-    { id: "lime", label: "Pigment Lime", bg: "#EFF3D3", text: "#1A1612" },
-    { id: "yellow-memo", label: "Sticky Yellow", bg: "#FAF8DC", text: "#1A1612" },
-    { id: "dark", label: "Obsidian Dark", bg: "#1A1612", text: "#FFFFFF" }
+    { id: "blueprint", label: "Blueprint", bg: "#0A58F6", text: "#FFFFFF", isGrid: true },
+    { id: "dark", label: "Obsidian Black", bg: "#1A1612", text: "#FFFFFF" }
   ];
 
   // Creative Highlight Colors (From brand specification)
   const highlightColors = [
-    { name: "Cobalt Blue", hex: "#293BAE" },
-    { name: "Vermilion Red", hex: "#E96842" },
-    { name: "Sap Green", hex: "#3D5A2A" },
-    { name: "Pigment Lime", hex: "#C5D65B" },
-    { name: "Soft Violet", hex: "#B9A1D5" },
+    { name: "Sapgrain Amber", hex: "#A8541C" },
+    { name: "Archive Cobalt", hex: "#293BAE" },
     { name: "Canary Yellow", hex: "#FFD600" },
-    { name: "Terracotta Seal", hex: "#7A1D14" }
+    { name: "Light Pigment Green", hex: "#C5D65B" },
+    { name: "Wax Seal", hex: "#7A1D14" }
   ];
 
   const updateAccent = (key: string, value: any) => {
@@ -148,22 +140,19 @@ export const SlideEditorPanel: React.FC<SlideEditorPanelProps> = ({
           </div>
         </div>
 
-        {/* 3. Typography Mode */}
+        {/* 3. Heading Typeface */}
         <div>
           <label className="text-[11px] font-mono uppercase tracking-[0.2em] text-stone-600 block mb-2 font-bold">
-            Typography Style
+            Heading Typeface
           </label>
+          <p className="text-xs leading-relaxed text-stone-500 mb-2">Paragraph and body copy always use Inter.</p>
           <div className="grid grid-cols-3 gap-2">
             {[
               { id: "serif", label: "Editorial Serif" },
-              { id: "sans", label: "Modern Sans" },
-              { id: "marker", label: "Marker Hand" }
+              { id: "sans", label: "Inter Sans" },
+              { id: "marker", label: "Maker's Hand" }
             ].map((font) => {
-              const activeFont = slide.fontFamilyStyle || (
-                slide.layout === "sticky_memo" ? "marker" :
-                slide.layout === "bold_typography_hook" || slide.layout === "electric_quote" ? "sans" :
-                "serif"
-              );
+              const activeFont = slide.fontFamilyStyle || "serif";
               return (
                 <button
                   key={font.id}
@@ -226,13 +215,13 @@ export const SlideEditorPanel: React.FC<SlideEditorPanelProps> = ({
         {/* Pill Action Button */}
         <div>
           <label className="text-[11px] font-mono uppercase tracking-[0.2em] text-stone-600 block mb-1.5 font-bold">
-            Pill Action Button (e.g. Now, the artists →)
+            Editorial Action Text
           </label>
           <input
             type="text"
             value={slide.accentData?.pillCta?.text || ""}
             onChange={(e) => updatePillCta(e.target.value)}
-            placeholder="e.g. Now, the artists → / What's the idea? →"
+            placeholder="e.g. Meet the artists / Explore the field archive"
             className="w-full px-3 py-2 text-xs font-mono uppercase tracking-wider rounded border border-stone-300 bg-white text-stone-900 focus:border-[#A8541C] focus:outline-none"
           />
         </div>

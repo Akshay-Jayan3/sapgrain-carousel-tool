@@ -2,7 +2,7 @@ import React from "react";
 
 interface PillButtonProps {
   text: string;
-  variant?: "solid" | "outline" | "glass" | "auto";
+  variant?: "solid" | "outline" | "glass" | "auto" | "editorial" | "editorial-outline";
   accentColor?: string;
   isDarkCanvas?: boolean;
   className?: string;
@@ -35,23 +35,8 @@ function getContrastRatio(l1: number, l2: number): number {
 }
 
 /**
- * Returns the text color with the highest WCAG contrast against the given background.
- * Guarantees minimum 4.5:1 ratio whenever possible.
- */
-function getOptimalTextColor(bgHex: string): "#1A1612" | "#FFFFFF" {
-  const bgL = getLuminance(bgHex);
-  const whiteL = 1.0;
-  const darkL = getLuminance("#1A1612"); // ~0.012
-
-  const ratioWithWhite = getContrastRatio(whiteL, bgL);
-  const ratioWithDark = getContrastRatio(bgL, darkL);
-
-  return ratioWithDark >= ratioWithWhite ? "#1A1612" : "#FFFFFF";
-}
-
-/**
  * Normalizes text to natural, readable mixed/sentence case if user entered ALL CAPS,
- * preserving intentional formatting and action arrows.
+ * while preserving intentional wording.
  */
 function normalizeButtonText(raw: string): string {
   if (!raw) return "";
@@ -76,75 +61,19 @@ export const PillButton: React.FC<PillButtonProps> = ({
   if (!text) return null;
 
   const cleanText = normalizeButtonText(text);
-  const accessibleSolidTextColor = getOptimalTextColor(accentColor);
-
-  // Determine effective variant:
-  // If "auto", use "solid" for dark canvases (high impact) and "outline" for light canvases (editorial elegance)
-  const effectiveVariant =
-    variant === "auto" ? (isDarkCanvas ? "solid" : "outline") : variant;
-
-  // 1. SOLID VARIANT
-  if (effectiveVariant === "solid") {
-    return (
-      <div
-        className={`inline-flex items-center gap-2.5 px-8 py-4 rounded-full shadow-lg shadow-black/20 select-none transition-transform duration-150 font-ui font-bold text-xl leading-none tracking-normal ${className}`}
-        style={{
-          backgroundColor: accentColor,
-          color: accessibleSolidTextColor
-        }}
-      >
-        <span>{cleanText}</span>
-      </div>
-    );
-  }
-
-  // 2. GLASS / SECONDARY VARIANT
-  if (effectiveVariant === "glass" || (effectiveVariant as string) === "secondary") {
-    if (isDarkCanvas) {
-      return (
-        <div
-          className={`inline-flex items-center gap-2.5 px-8 py-4 rounded-full border-2 border-white/40 bg-white/15 backdrop-blur-md text-white shadow-xl shadow-black/25 select-none transition-transform duration-150 font-ui font-bold text-xl leading-none tracking-normal ${className}`}
-        >
-          <span>{cleanText}</span>
-        </div>
-      );
-    } else {
-      // Light canvas: high-contrast tactile secondary pill with dark text (WCAG AAA compliant: 15.8:1)
-      return (
-        <div
-          className={`inline-flex items-center gap-2.5 px-8 py-4 rounded-full border-2 border-stone-300 bg-white text-[#1A1612] shadow-md shadow-stone-900/5 select-none transition-transform duration-150 font-ui font-bold text-xl leading-none tracking-normal ${className}`}
-        >
-          <span>{cleanText}</span>
-        </div>
-      );
-    }
-  }
-
-  // 3. OUTLINE VARIANT
-  if (isDarkCanvas) {
-    return (
-      <div
-        className={`inline-flex items-center gap-2.5 px-8 py-4 rounded-full border-2 border-white/40 bg-white/10 backdrop-blur-md text-white shadow-md select-none transition-transform duration-150 font-ui font-bold text-xl leading-none tracking-normal ${className}`}
-      >
-        <span>{cleanText}</span>
-      </div>
-    );
-  }
-
-  // Outline variant on light canvas:
-  // Guarantee minimum 4.5:1 contrast against light background
-  const outlineTextColor =
-    getContrastRatio(getLuminance(accentColor), getLuminance("#FBF8F1")) >= 3.5
+  const isSecondary = variant === "glass" || variant === "outline" || variant === "editorial-outline";
+  const textColor = isSecondary
+    ? isDarkCanvas ? "#FBF8F1" : "#3D352D"
+    : getContrastRatio(getLuminance(accentColor), getLuminance(isDarkCanvas ? "#1A1612" : "#FBF8F1")) >= 4.5
       ? accentColor
       : "#1A1612";
 
   return (
     <div
-      className={`inline-flex items-center gap-2.5 px-8 py-4 rounded-full border-2 shadow-xs select-none transition-transform duration-150 font-ui font-bold text-xl leading-none tracking-normal ${className}`}
+      className={`inline-flex items-center border-b pb-2 select-none font-ui text-lg leading-relaxed ${isSecondary ? "font-medium" : "font-semibold"} ${className}`}
       style={{
-        borderColor: accentColor,
-        color: outlineTextColor,
-        backgroundColor: `${accentColor}14` // subtle 8% translucent wash
+        borderColor: isSecondary ? "transparent" : accentColor,
+        color: textColor
       }}
     >
       <span>{cleanText}</span>
